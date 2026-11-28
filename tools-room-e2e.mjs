@@ -452,10 +452,38 @@ const checks = {
       assert.deepEqual(bad, [], `${page}: ${(bad || []).join(" | ")}`);
     }
   },
-  "designers can reach the wall-size tool from their own section": async () => {
+  // The tool moved off the catalogue to list.html, so works.html could become a
+  // grid for looking. Checking the link exists was never enough — it pointed at a
+  // real page with a dead anchor for weeks. Follow it and see the tool open.
+  "designers can reach the wall-size tool, and it opens when they arrive": async () => {
+    await cdp("Page.navigate", { url: "about:blank" });
     await cdp("Page.navigate", { url: home.replace("index", "trade") });
     assert.ok(await until(`document.readyState==="complete"`));
-    assert.equal(await js(`document.querySelectorAll('#designer a[href="works.html#wallbox"]').length`), 1);
+    assert.equal(await js(`document.querySelectorAll('#designer a[href="list.html#wallbox"]').length`), 1,
+      "the designer section must offer the wall tool exactly once");
+    await js(`document.querySelector('#designer a[href="list.html#wallbox"]').click()`);
+    assert.ok(await until(`location.pathname.endsWith("list.html")&&!!document.getElementById("wallbox")`),
+      "the link must land on list.html");
+    assert.ok(await until(`document.getElementById("wallbox").open`, 2000),
+      "arriving at #wallbox the tool must already be open, not left shut below the fold");
+    assert.ok(await js(`scrollY > 100`), "and the page must actually move to it");
+  },
+  // Same for the real-estate button: it opened a hidden section and never scrolled,
+  // so the table sat 5,000px below a page that had not moved.
+  "real-estate buyers reach the dimensions list, and land on it": async () => {
+    await cdp("Page.navigate", { url: "about:blank" });
+    await cdp("Page.navigate", { url: home.replace("index", "trade") });
+    assert.ok(await until(`document.readyState==="complete"`));
+    const sel = `a[href="list.html#listview"]`;
+    assert.equal(await js(`document.querySelectorAll('${sel}').length`), 1);
+    await js(`document.querySelector('${sel}').click()`);
+    assert.ok(await until(`location.pathname.endsWith("list.html")&&!!document.getElementById("listview")`));
+    assert.ok(await until(`!document.getElementById("listview").hidden`, 2000), "the table must be shown");
+    await settled();                       // the reveal scrolls; measuring mid-scroll reads nothing
+    await wait(300);
+    const top = Number(await js(`String(Math.round(document.getElementById("listview").getBoundingClientRect().top))`));
+    assert.ok(Number.isFinite(top) && top > -50 && top < 300,
+      "the table must be on screen on arrival, not " + top + "px away");
   },
   "past artists stay compact on a phone, and sold out is said once": async () => {
     await cdp("Emulation.setDeviceMetricsOverride", { width: 390, height: 780, deviceScaleFactor: 1, mobile: false });

@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>/* The opt-in has to be known before this document first paints, so it cannot
+   wait on style.css: a slow stylesheet means Chrome aborts the transition with
+   "ViewTransition opt-in disabled" and the painting stops carrying you in. */
+@view-transition{ navigation:auto }</style>
+<title>作品を見る — Baraka</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Shippori+Mincho:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.wallbox{background:var(--sheet); padding:16px clamp(14px,2.5vw,22px); border-radius:1px;
+  margin-top:24px}
+.wallbox > summary{cursor:pointer; list-style:none; display:block}
+.wallbox > summary::-webkit-details-marker{display:none}
+.wallbox > summary h2{display:inline-block}
+/* the arrow turns as it opens, and it is the only thing that moves */
+.wallbox > summary h2::after{content:"　＋"; font-family:var(--mono); font-size:14px; color:var(--mute)}
+.wallbox[open] > summary h2::after{content:"　−"}
+.wallbox > summary:hover h2,.wallbox > summary:focus-visible h2{color:var(--shu)}
+.presets{display:flex; flex-wrap:wrap; gap:7px; margin-top:10px}
+.presets button{font-size:12.5px; padding:6px 12px; background:transparent;
+  color:var(--ink); border:1px solid var(--rule)}
+.presets button[aria-pressed="true"]{background:var(--ink); color:var(--sheet); border-color:var(--ink)}
+.sizerow{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:12px;
+  font-family:var(--mono); font-size:12.5px}
+.col{margin-top:10px}
+.item{display:flex; flex-wrap:wrap; gap:clamp(20px,4vw,52px); align-items:flex-end;
+  padding-block:44px; border-bottom:1px solid var(--hair);
+  content-visibility:auto; contain-intrinsic-size:auto 560px}
+.col:has(.item:hover) .item:not(:hover) .art{opacity:.45}
+.facts{flex:1 1 200px; min-width:0; padding-bottom:4px;
+  display:flex; flex-direction:column; align-items:flex-start}
+.facts .t{font-size:17px; font-weight:500}
+.facts .a{font-size:12.5px; color:var(--mute)}
+.facts .d{font-family:var(--mono); font-size:11.5px; color:var(--mute); margin-top:6px}
+.facts .p{font-family:var(--mono); font-size:15px; margin-top:2px}
+.facts .v{font-family:var(--mono); font-size:11px; line-height:1.65; margin-top:9px;
+  color:var(--dim); white-space:pre-line; border-left:2px solid var(--dim); padding-left:9px}
+.facts .v.no{color:var(--shu); border-left-color:var(--shu)}
+.add{margin-top:12px; border:1px solid var(--rule); background:transparent; color:var(--ink);
+  font-size:12.5px; padding:5px 12px}
+.add[aria-pressed="true"]{background:var(--ink); color:var(--sheet); border-color:var(--ink)}
+.cmp{display:flex; align-items:flex-end; gap:clamp(14px,3vw,40px); overflow-x:auto;
+  border-bottom:1px solid var(--rule); padding:28px 2px 0; margin-top:14px}
+.cmp div{flex:0 0 auto; position:relative;
+  width:calc(var(--w) * var(--mmpx) * 1px); height:calc(var(--h) * var(--mmpx) * 1px);
+  border:1px solid rgba(0,0,0,.28)}
+.cmp div img{position:absolute; inset:0; width:100%; height:100%; display:block; background:var(--sheet)}
+.cmp div b{position:absolute; bottom:calc(100% + 5px); left:0; font-family:var(--mono);
+  font-size:9.5px; color:var(--mute); white-space:nowrap; font-weight:400}
+.selrow{display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+  border-bottom:1px solid var(--hair); padding-block:10px; font-size:12.5px}
+.selrow .nm{flex:1 1 150px; min-width:0}
+.total{display:flex; justify-content:space-between; border-top:1px solid var(--ink);
+  padding-top:11px; margin-top:6px; font-family:var(--mono); font-size:15px}
+.empty{color:var(--mute); font-size:12.5px; padding-block:14px}
+.tools{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:22px}
+.tools .tl{font-size:12.5px; color:var(--mute); margin-right:4px}
+.tools button{font-size:12.5px; padding:7px 14px; background:transparent; color:var(--ink);
+  border:1px solid var(--rule)}
+.tools button:hover{border-color:var(--ink)}
+.tools button b{font-family:var(--mono); font-weight:500}
+.artlink{display:block; flex:0 0 auto; text-decoration:none}
+.artlink:hover .art{outline:2px solid var(--ink); outline-offset:5px}
+.more{display:inline-block; margin-top:10px; font-size:12.5px; text-decoration:none;
+  border-bottom:1px solid var(--rule); padding-bottom:1px; width:fit-content}
+.more:hover{border-bottom-color:var(--ink)}
+.totop{display:inline-block; margin-top:26px; font-size:12.5px; color:var(--mute);
+  text-decoration:none; border-bottom:1px solid var(--rule)}
+.totop:hover{color:var(--ink); border-bottom-color:var(--ink)}
+.close{margin-left:auto; background:none; border:0; color:var(--mute); font-size:12.5px;
+  border-bottom:1px solid var(--rule); padding:2px 0}
+.close:hover{color:var(--ink); border-bottom-color:var(--ink)}
+.bands{display:flex; gap:7px; flex-wrap:wrap; margin:10px 0 14px}
+.bands button{font-size:12.5px; padding:5px 12px; background:transparent; color:var(--ink);
+  border:1px solid var(--rule)}
+.bands button[aria-pressed="true"]{background:var(--ink); color:var(--sheet); border-color:var(--ink)}
+.drop{background:none; border:0; color:var(--mute); font-size:15px; line-height:1; padding:0 2px}
+.drop:hover{color:var(--shu)}
+.actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; align-items:center}
+.actions button{border:1px solid var(--rule); background:transparent; color:var(--ink);
+  font-size:12.5px; padding:8px 16px}
+.actions button:hover{background:var(--ink); color:var(--sheet)}
+.said{font-size:12.5px; color:var(--dim)}
+.tax{font-size:12.5px; color:var(--mute); margin-top:6px}
+.back{display:inline-block; margin-bottom:14px; font-size:12.5px; color:var(--mute);
+  text-decoration:none; border-bottom:1px solid var(--rule); padding-bottom:1px}
+.back:hover{color:var(--ink); border-bottom-color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="protobar">これは<b>プロトタイプ</b>です。作家名・作品名・価格はすべて架空のサンプルです。画像はパブリックドメインの美術館所蔵作品を仮に使用しています。<span class="pe">This is a prototype. Artists, titles and prices are fictional samples.</span></div>
+
+<div class="wrap" id="top">
+  <nav class="bar" aria-label="サイト内のページ">
+    <a class="mark" href="index.html">BARAKA<small>バラカ</small></a>
+    <a href="room.html">Gallery</a>
+    <a href="works.html">すべての作品</a>
+    <a href="artists.html">作家一覧</a>
+    <a href="trade.html">法人・設計の方へ</a>
+    <a href="donate.html">寄付</a>
+    <a href="about.html">バラカについて</a>
+    <a href="enquiry.html"><b>お問い合わせ</b></a>
+  </nav>
+
+  <header style="padding-block:30px 0">
+    <a class="back" href="works.html">← すべての作品にもどる</a>
+    <span class="en">Dimensions, weight and fixing</span>
+    <h1 style="margin-top:4px">寸法・重量の一覧</h1>
+    <p class="plain" style="margin-top:12px">設計・不動産の方へ。作品は<b>実際の大きさの比率</b>で並んでいます。壁の寸法を入れると、収まる作品と掛ける高さが出ます。</p>
+  </header>
+
+  <details class="wallbox" id="wallbox">
+    <summary><span class="en">Find what fits your wall</span><h2>壁の寸法から探す</h2></summary>
+    <p style="font-size:12.5px;color:var(--mute);margin:6px 0 0;line-height:1.8">入れると、どの作品が収まるか、どの高さに掛ければよいかが各作品の下に出ます。だいたいで結構です。分からなければボタンをどれか押してください。</p>
+    <div class="presets" id="presets"></div>
+    <div class="sizerow">
+      幅 <input type="number" id="wW" aria-label="壁の幅 mm" min="600" max="12000" step="10" placeholder="3400">
+      × 高 <input type="number" id="wH" aria-label="壁の高さ mm" min="1800" max="4000" step="10" placeholder="2400">
+      <span style="font-family:var(--jp);font-size:12px;color:var(--mute)">mm</span>
+    </div>
+  </details>
+
+  <div class="tools">
+    <span class="tl">見かた</span>
+    <button type="button" id="bList">一覧（表）で見る</button>
+    <button type="button" id="bSel">選んだ作品 <b>0</b></button>
+  </div>
+
+  <div class="col" id="col"></div>
+
+
+  <section class="sec" id="listview" hidden>
+    <header><span class="en">All works</span><h2>一覧</h2><button type="button" class="close" data-close="listview">閉じる ×</button></header><div class="bands" id="bands"></div>
+    <div class="scroller"><table>
+      <thead><tr>
+        <th><span class="en">No.</span>番号</th><th><span class="en">Artist</span>作家</th>
+        <th><span class="en">Title</span>作品名</th><th><span class="en">Size mm</span>寸法</th>
+        <th><span class="en">Medium</span>技法</th><th><span class="en">Weight</span>重量</th>
+        <th><span class="en">Fixing</span>取付</th><th><span class="en">Price</span>価格</th>
+      </tr></thead><tbody id="tb"></tbody>
+    </table></div>
+  </section>
+
+  <section class="sec" id="selview" hidden>
+    <header><span class="en">Your selection — rooms, totals, one enquiry</span><h2>選んだ作品（お問い合わせ用リスト）</h2><button type="button" class="close" data-close="selview">閉じる ×</button></header>
+    <div id="selbody"></div>
+  </section>
+
+
+  <div class="doors" style="margin-top:34px"><a class="door" href="artists.html">作家一覧を見る</a></div>
+
+  <a class="totop" href="#top">↑ ページの先頭にもどる</a>
+
+  <div class="note"><b>プロトタイプ</b>／Prototype. 作家名・作品名・価格はサンプルです。<b>画像はパブリックドメインの美術館所蔵作品</b>を仮に使用しています（寸法は実物の寸法です）。<br>
+    Images are public-domain museum works used as placeholders. The dimensions shown are their real dimensions.</div>
+
+  <footer>
+    <span>BARAKA</span>
+    <a href="index.html">ホーム</a>
+    <a href="artists.html">作家一覧</a>
+    <a href="trade.html">設計・不動産の方へ</a>
+    <a href="join.html">作家の方へ</a>
+    <a href="enquiry.html">お問い合わせ</a>
+    <a href="about.html">バラカについて</a>
+    <a href="donate.html">寄付</a>
+    <span class="social"><span class="en">フォローする</span><a href="https://www.instagram.com/bara_ka1031/" target="_blank" rel="noopener me" aria-label="Instagram（別のタブで開きます）" title="Instagram"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.threads.com/@bara_ka1031" target="_blank" rel="noopener me" aria-label="Threads（別のタブで開きます）" title="Threads"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.59 12c.026 3.086.717 5.496 2.056 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221Z"/></svg></a></span>
+  </footer>
+</div>
+
+<script src="works.js"></script>
+<script>
+const PRESETS=[{l:"玄関",w:1800,h:2400},{l:"ソファ上",w:3400,h:2400},{l:"寝室",w:2700,h:2400},
+  {l:"会議室",w:4500,h:2500},{l:"内見用の空室",w:3600,h:2400}];
+const pic=(k,eager)=>'<img src="'+k.f+'" width="'+k.w+'" height="'+k.h+'" alt="'+k.t+'（'+k.a+'）"'+
+  (eager?' fetchpriority="high" decoding="async"':' loading="lazy" decoding="async"')+'>';
+const wWi=document.getElementById("wW"), wHi=document.getElementById("wH");
+const hasWall=()=>(+wWi.value>0 && +wHi.value>0);
+const wallW=()=>+wWi.value||3400, wallH=()=>+wHi.value||2400;
+let picked={};
+
+function advise(k){
+  if(!hasWall()) return null;
+  const Wd=wallW(), Hd=wallH();
+  const overW=k.w-Wd, tooTall=k.h>(Hd-450);
+  if(overW>0||tooTall) return {no:true,txt:"→ この壁には大きすぎます"+
+    (overW>0?"\n幅が "+mm(overW)+" mm 超過":"")+(tooTall?"\n高さが足りません":"")};
+  const c=hang(k,Hd);
+  const bottom=Math.round(c-k.h/2);
+  return {no:false, txt:"壁幅の "+Math.round(k.w/Wd*100)+"％ ／ 左右の余白 各"+mm((Wd-k.w)/2)+" mm\n"+
+    (c===1500 ? "中心 床から 1,500 mm ／ 下端 "+mm(bottom)+" mm"
+              : "掛け位置を少し下げれば収まります（中心 "+mm(c)+" mm ／ 下端 "+mm(bottom)+" mm）")+
+    "\n→ 収まります"};
+}
+function renderCol(){
+  document.getElementById("col").innerHTML = WORKS.map((k,i)=>{
+    const v=advise(k);
+    const page = k.no.replace("-","").toLowerCase()+".html";
+    return '<article class="item">'+
+      '<a class="artlink" href="'+page+'">'+
+      '<div class="art"'+(k.hero?' style="--w:'+k.w+';--h:'+k.h+';view-transition-name:hero-work"':' style="--w:'+k.w+';--h:'+k.h+'"')+'>'+
+        pic(k, i===0)+(k.sold?'<span class="sold">完売</span>':'')+'</div></a>'+
+      '<div class="facts"><span class="t">'+k.t+'</span>'+
+      '<span class="a"><a href="'+k.ap+'">'+k.a+'</a> <span class="mute">／ '+k.mon+'</span></span>'+
+      '<span class="d">H'+mm(k.h)+' × W'+mm(k.w)+' × D'+k.d+' mm'+' ／ '+k.kg.toFixed(1)+' kg</span>'+
+      '<span class="p">'+yen(k.price)+'</span>'+
+      '<a class="more" href="'+page+'">くわしく見る →</a>'+
+      (v?'<span class="v'+(v.no?' no':'')+'">'+v.txt+'</span>':'')+
+      (k.sold?'':'<button type="button" class="add" data-no="'+k.no+'" aria-pressed="'+(!!picked[k.no])+'" title="あとでまとめてお問い合わせできます">'+(picked[k.no]?'リストに追加済み':'+ リストに入れる')+'</button>')+
+      '</div></article>';
+  }).join("");
+}
+document.getElementById("col").addEventListener("click",e=>{
+  const b=e.target.closest(".add"); if(!b) return;
+  picked=togglePick(picked,byNo(b.dataset.no));
+  save(); renderCol(); renderSel(); chips();
+});
+let band=null;
+const BANDS=[{l:"すべて",min:0,max:1e9},{l:"〜10万円",min:0,max:100000},
+  {l:"10〜20万円",min:100000,max:200000},{l:"20〜30万円",min:200000,max:300000}];
+const bandsEl=document.getElementById("bands");
+bandsEl.innerHTML=BANDS.map((b,i)=>'<button type="button" data-b="'+i+'" aria-pressed="'+(i===0)+'">'+b.l+'</button>').join("");
+bandsEl.onclick=e=>{ const b=e.target.closest("button"); if(!b) return;
+  band=+b.dataset.b===0?null:BANDS[+b.dataset.b];
+  [...bandsEl.children].forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  renderTable(); };
+function renderTable(){
+const rows = WORKS.filter(k=>!band || (k.price>=band.min && k.price<band.max));
+document.getElementById("tb").innerHTML=rows.map(k=>
+ '<tr><td class="fig">'+k.no+'</td><td><a href="'+k.ap+'">'+k.a+'</a></td><td>'+k.t+(k.sold?' <span class="done">完売</span>':'')+'</td>'+
+ '<td class="fig">'+mm(k.h)+' × '+mm(k.w)+' × '+k.d+'</td><td>'+k.med+'</td>'+
+ '<td class="fig">'+k.kg.toFixed(1)+' kg</td><td class="mute">'+k.fix+'</td>'+
+ '<td class="fig">'+yen(k.price)+'</td></tr>').join("");
+}
+renderTable();
+function renderSel(){
+  const keys=Object.keys(picked), host=document.getElementById("selbody");
+  if(!keys.length){ host.innerHTML='<p class="empty">まだ選ばれていません。作品の「選ぶ」を押すと、ここに部屋ごとにまとめられます。</p>'; return }
+  let sum=0;
+  const rows=keys.map(n=>{
+    const k=byNo(n); sum+=k.price;
+    return '<div class="selrow"><button type="button" class="drop" data-drop="'+n+'" aria-label="外す">×</button>'+
+      '<span class="fig" style="font-size:11.5px">'+k.no+'</span>'+
+      '<span class="nm">'+k.t+' <span class="mute">'+k.a+'</span></span>'+
+      '<input type="text" data-room="'+n+'" aria-label="部屋名" placeholder="部屋名（例 201号室）" value="'+(picked[n].room||"")+'">'+
+      '<span class="fig">'+mm(k.h)+'×'+mm(k.w)+'</span><span class="fig">'+k.kg.toFixed(1)+' kg</span>'+
+      '<span class="fig">'+yen(k.price)+'</span></div>';
+  }).join("");
+  host.innerHTML=rows+'<div class="total"><span>'+keys.length+' 点 ／ 作品代金のみ</span><span>'+yen(sum)+'</span></div>'+
+    '<p class="tax">表示価格はすべて税込です。配送は作家が手配します（費用はお買い上げの方のご負担）。取り付けは承っておりません。適格請求書（インボイス）を発行できます。</p>'+
+    '<div class="actions"><a class="door" href="enquiry.html" style="padding:8px 18px;font-size:12.5px">この内容で問い合わせる</a>'+
+    '<button type="button" id="copyList">内容をコピー</button>'+
+    '<span class="said" id="said"></span>'+
+    '<span style="font-size:12.5px">部屋名はそのままフォームに引き継がれます。</span></div>';
+  host.querySelectorAll("input[data-room]").forEach(i=>
+    i.addEventListener("input",()=>{ picked[i.dataset.room].room=i.value; save() }));
+  host.querySelectorAll("button[data-drop]").forEach(b=>
+    b.addEventListener("click",()=>{ delete picked[b.dataset.drop]; save(); renderCol(); renderSel(); chips() }));
+  const cp=document.getElementById("copyList");
+  if(cp) cp.addEventListener("click",()=>{
+    const lines=["BARAKA ／ 選んだ作品",""].concat(keys.map(n=>{
+      const k=byNo(n);
+      return [picked[n].room||"（部屋名なし）", k.no, k.t, k.a,
+        "H"+mm(k.h)+"×W"+mm(k.w)+"×D"+k.d+"mm", k.kg.toFixed(1)+"kg", k.fix, yen(k.price)].join(" ／ ");
+    })).concat(["", keys.length+" 点　合計 "+yen(sum)+"（税込・作品代金のみ）",
+      "配送は作家が手配します（費用はお買い上げの方のご負担）。取り付けは承っておりません。適格請求書を発行できます。"]).join("\n");
+    const done=ok=>{ const s=document.getElementById("said");
+      if(s){ s.textContent = ok ? "コピーしました" : "下のテキストを選択してコピーしてください"; } };
+    try{
+      navigator.clipboard.writeText(lines).then(()=>done(true)).catch(()=>fallback());
+    }catch(e){ fallback() }
+    function fallback(){
+      const ta=document.createElement("textarea"); ta.value=lines;
+      ta.style.cssText="width:100%;height:160px;margin-top:10px;font-family:var(--mono);font-size:12px";
+      cp.parentNode.appendChild(ta); ta.select(); done(false);
+    }
+  });
+}
+function chips(){
+  
+  document.querySelector("#bSel b").textContent = Object.keys(picked).length;
+}
+function show(id){ ["listview","selview"].forEach(v=>{ document.getElementById(v).hidden=(v!==id) }) }
+document.addEventListener("click",e=>{ const b=e.target.closest(".close"); if(!b) return;
+  document.getElementById(b.dataset.close).hidden=true;
+  window.scrollTo({top:0,behavior:"smooth"}); });
+document.getElementById("bList").onclick=()=>{ show("listview"); document.getElementById("listview").scrollIntoView({behavior:"smooth"}) };
+document.getElementById("bSel").onclick =()=>{ show("selview");  document.getElementById("selview").scrollIntoView({behavior:"smooth"}) };
+
+const pe=document.getElementById("presets");
+pe.innerHTML=PRESETS.map((p,i)=>'<button type="button" data-i="'+i+'" aria-pressed="false">'+p.l+'</button>').join("");
+pe.onclick=e=>{ const b=e.target.closest("button"); if(!b) return;
+  const p=PRESETS[+b.dataset.i]; wWi.value=p.w; wHi.value=p.h;
+  [...pe.children].forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  renderCol(); chips(); save(); };
+function onSize(){ [...pe.children].forEach(x=>x.setAttribute("aria-pressed","false")); renderCol(); chips(); save() }
+wWi.addEventListener("input",onSize); wHi.addEventListener("input",onSize);
+const save=()=>saveStore({w:wWi.value,h:wHi.value,p:picked});
+{ const s=loadStore(); if(s.w) wWi.value=s.w; if(s.h) wHi.value=s.h; picked=loadPicks() }
+if(location.hash==="#wallbox") document.getElementById("wallbox").open=true;
+// arriving from trade.html: open what was asked for, and go to it. A hidden
+// section is not a scroll target, so the scroll has to follow the reveal.
+if(location.hash==="#list"||location.hash==="#listview"){
+  show("listview");
+  document.getElementById("listview").scrollIntoView({block:"start"});
+}
+renderCol(); renderSel(); chips();
+</script>
+</body>
+</html>
