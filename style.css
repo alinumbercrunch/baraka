@@ -261,11 +261,22 @@ tbody tr:hover .mute,tbody tr:hover .fig{color:var(--sheet)}
    short list of plain statements, .fine the small print, .qa a group of questions. */
 .top{padding-block:clamp(40px,7vw,88px) clamp(26px,4vw,44px)}
 .top h1{font-size:clamp(34px,5.8vw,76px); line-height:1.2; margin-top:8px; letter-spacing:.02em}
+/* a phrase that must stay whole: a long heading then wraps between phrases, not inside one */
+.nb{display:inline-block}
 .top p{font-family:var(--min); font-size:clamp(16px,1.6vw,19px); line-height:2; margin:18px 0 0; max-width:30em}
 .top p + p{margin-top:.6em}
 /* a sentence, not a heading: keep-all would refuse to break a long run at all */
-.top p,.points li,.qa p,.fine,.artist .words{word-break:normal; line-break:strict}
-.top ~ footer{margin-top:clamp(50px,7vw,84px)}
+.top p,.points li,.qa p,.fine,.artist .words{word-break:normal; line-break:strict; text-wrap:pretty}
+.top ~ footer,.split ~ footer{margin-top:clamp(50px,7vw,84px)}
+/* A text page on a wide screen: the opening stays on the left while its parts are read
+   on the right, so the page uses its width instead of leaving half of it empty. */
+@media (min-width:900px){
+  .split{display:grid; grid-template-columns:1fr 1fr; gap:clamp(30px,6vw,96px); align-items:start}
+  .split .top{position:sticky; top:64px}
+  .split .top h1{font-size:clamp(34px,4.6vw,60px)}
+  .split .rest{padding-top:calc(clamp(40px,7vw,88px) + 30px)}
+  .split .rest > :first-child{margin-top:0; padding-top:0}
+}
 .top p.now{font-size:clamp(20px,2.3vw,28px); line-height:1.6; margin-block:.8em .6em}
 .sect{padding-top:clamp(50px,8vw,96px)}
 .sect h2,.qa h2{font-size:clamp(24px,3.4vw,38px)}
