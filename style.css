@@ -147,6 +147,9 @@ h2{font-family:var(--min); font-weight:600; font-size:clamp(19px,2.4vw,24px); li
 .door{display:inline-block; border:1px solid var(--ink); padding:12px 22px; text-decoration:none;
   font-size:15px; color:var(--ink); transition:background .18s, color .18s}
 .door:hover{background:var(--ink); color:var(--sheet)}
+/* the main way on from a page: filled, so it reads before the outlined ones beside it */
+.door.fill{background:var(--ink); color:var(--paper)}
+.door.fill:hover{background:transparent; color:var(--ink)}
 .door.ghost{border-color:var(--rule)}
 .door.ghost:hover{border-color:var(--ink)}
 
@@ -227,7 +230,7 @@ tbody tr:hover .mute,tbody tr:hover .fig{color:var(--sheet)}
 .artist .tiles{margin-top:clamp(10px,2vw,24px)}
 
 /* ── redesign A: the parts every page shares ──────────────
-   Four links, and on a phone one button that opens them (nav.js). Seven links wrapped
+   Five links, and on a phone one button that opens them (nav.js). Seven links wrapped
    to two rows on a phone, which is a quarter of the first screen spent on a menu. */
 .links{display:flex; gap:26px; align-items:center}
 .bar .menu{display:none; border:1px solid currentcolor; font-size:13px; padding:7px 14px}

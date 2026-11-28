@@ -14,10 +14,11 @@
 <link rel="stylesheet" href="style.css">
 <style>
 /* ── 1 · the painting is the first screen ──
-   The notice and the painting share one screen, so the button is never below the
-   fold. This is the one place on the site where a work may lose its edges: the
+   The notice and the painting share one screen. This is the one place on the site where a work may lose its edges: the
    painting fills the screen and is trimmed to fit. Everywhere else it is whole. */
-.first{display:flex; flex-direction:column; height:100svh; min-height:520px}
+/* A little short of the full screen on purpose: a strip of the page shows under the
+   painting, which says there is more below without a word telling anyone to scroll. */
+.first{display:flex; flex-direction:column; height:92svh; min-height:520px}
 .hero{position:relative; flex:1; min-height:0; color:#fff; background:#1b1b1b; overflow:hidden}
 .hero > img{view-transition-name:hero-work; position:absolute; inset:0; width:100%; height:100%;
   max-width:none; object-fit:cover}
@@ -34,9 +35,7 @@
 /* the work is the large line and the name is the small one: the art, before the name */
 .words h1{font-size:clamp(44px,9vw,112px); line-height:1.12; margin:6px 0 12px; letter-spacing:.04em}
 .words h1 a, .words .cap a{text-decoration:none}
-.words .cap{font-family:var(--min); font-size:16px; margin:0 0 24px}
-.words .door{border-color:#fff; color:#fff}
-.words .door:hover{background:#fff; color:var(--ink)}
+.words .cap{font-family:var(--min); font-size:16px; margin:0}
 
 /* ── 2 · the message: the line to remember first, the reasons beside it ── */
 .say{display:grid; grid-template-columns:1.1fr 1fr; gap:clamp(30px,6vw,96px); align-items:start;
@@ -53,7 +52,8 @@
 .more h2{font-size:clamp(26px,4vw,44px)}
 .more .next{display:flex; flex-direction:column; align-items:center; gap:30px; margin-top:clamp(44px,6vw,72px);
   padding-inline:var(--edge)}
-.more .next .door{margin:0; padding:15px 34px}
+.more .next .doors{margin:0; justify-content:center}
+.more .next .door{padding:15px 34px}
 .more .ways{display:flex; gap:10px 34px; flex-wrap:wrap; justify-content:center; font-size:13px}
 
 @media (max-width:860px){
@@ -81,6 +81,7 @@
     <a class="mark" href="index.html">BARAKA<small>バラカ</small></a>
     <button class="menu" type="button" aria-expanded="false" aria-controls="links">メニュー</button>
     <div class="links" id="links">
+      <a href="room.html">Gallery</a>
       <a href="works.html">作品</a>
       <a href="donate.html">寄付</a>
       <a href="about.html">バラカについて</a>
@@ -91,7 +92,6 @@
     <span class="en">今月の作家 ／ This month</span>
     <h1><a href="bk014.html">朝の輪郭</a></h1>
     <p class="cap"><a href="artist-mori.html">森　柊</a>　¥320,000</p>
-    <a class="door" href="room.html">Gallery</a>
   </div>
 </section>
 </div>
@@ -113,10 +113,13 @@
 
 <!-- 3 · still available -->
 <section class="more">
-  <div class="head"><span class="en">Discover</span><h2>作品に出会う</h2><p class="fine">販売中の作品を、すべてご覧いただけます。</p></div>
+  <div class="head"><span class="en">Discover</span><h2>作品に出会う</h2><p class="fine">販売中の作品を、ギャラリーでも、一覧でもご覧いただけます。</p></div>
   <div class="tiles" id="more"></div>
   <div class="next">
-    <a class="door" href="works.html">すべての作品を見る</a>
+    <div class="doors">
+      <a class="door fill" href="room.html">ギャラリーで見る</a>
+      <a class="door ghost" href="works.html">一覧で見る</a>
+    </div>
     <div class="ways">
       <a href="trade.html">法人・設計の方へ →</a>
       <a href="join.html">作家の方へ →</a>

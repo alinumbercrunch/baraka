@@ -219,7 +219,7 @@ const checks = {
       await cdp("Page.navigate", { url: home });
       assert.ok(await until(`document.readyState==="complete"`));
       await wait(500);
-      await js(`document.querySelector('.hero a[href^="room.html"]').click()`);
+      await js(`document.querySelector('.more a[href^="room.html"]').click()`);
       assert.ok(await until(`location.pathname.endsWith("room.html")&&!!document.querySelector(".wall")`));
       supported = await js(`"onpagereveal" in window`);
       carried = await js(`window.__carried===true`);
@@ -259,12 +259,14 @@ const checks = {
     assert.ok(await js(`(()=>{const b=document.querySelector(".wall.back"),s=document.getElementById("stage");return s.clientHeight>0&&b.isConnected})()`));
     await cdp("Emulation.clearDeviceMetricsOverride");
   },
-  "the first screen is one painting, its title and one button": async () => {
+  "the first screen is one painting and its title, and the ways on come after the works": async () => {
     for (const [width, height] of [[1440, 900], [390, 780], [360, 640]]) {
       await cdp("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: false });
       await cdp("Page.navigate", { url: home });
-      assert.ok(await until(`document.readyState==="complete"&&!!document.querySelector(".hero .door")`));
-      assert.deepEqual(await js(`[...document.querySelectorAll(".hero .door")].map(a=>a.getAttribute("href"))`), ["room.html"]);
+      assert.ok(await until(`document.readyState==="complete"&&!!document.querySelector(".more .door")`));
+      assert.equal(await js(`document.querySelectorAll(".hero .door").length`), 0, "nothing to press on the painting");
+      assert.deepEqual(await js(`[...document.querySelectorAll(".more .door")].map(a=>a.getAttribute("href"))`), ["room.html", "works.html"],
+        "one way into the Gallery, then the list");
       assert.equal(await js(`document.querySelectorAll(".hero img").length`), 1);
       assert.equal(await js(`document.querySelector(".hero h1").textContent`), "朝の輪郭", "the work is the large line");
       const sizes = await js(`[".hero h1",".hero .cap"].map(s=>parseFloat(getComputedStyle(document.querySelector(s)).fontSize))`);
@@ -273,8 +275,11 @@ const checks = {
       const cover = await js(`(()=>{const r=document.querySelector(".hero img").getBoundingClientRect();
         const w=Math.min(r.right,innerWidth)-Math.max(r.left,0), h=Math.min(r.bottom,innerHeight)-Math.max(r.top,0);
         return w*h/(innerWidth*innerHeight)})()`);
-      assert.ok(cover >= .8, `${width}: the painting should fill the screen, and covers ${cover.toFixed(2)} of it`);
-      assert.ok(await js(`document.querySelector(".hero .door").getBoundingClientRect().bottom<=innerHeight`), width + ": button in view without scrolling");
+      // three quarters, not all of it: the notice sits above, and a strip of the page is
+      // left showing below so the screen does not look like the end of the page
+      assert.ok(cover >= .75, `${width}: the painting should fill most of the screen, and covers ${cover.toFixed(2)} of it`);
+      assert.ok(await js(`document.querySelector(".hero").getBoundingClientRect().bottom<innerHeight`), width + ": the page shows below the painting");
+      assert.ok(await js(`document.querySelector(".hero h1").getBoundingClientRect().bottom<=innerHeight`), width + ": the title is in view without scrolling");
     }
     await cdp("Emulation.clearDeviceMetricsOverride");
     assert.ok((await js(`document.title`)).includes("名前より、作品を"), "the tab says what the page says");
@@ -417,7 +422,7 @@ const checks = {
     }
     assert.equal(await js(`document.querySelectorAll("#form input, #form textarea, #form select").length`), 5, "five fields");
   },
-  "a phone gets one menu button, and it opens and closes the four links": async () => {
+  "a phone gets one menu button, and it opens and closes the five links": async () => {
     await cdp("Emulation.setDeviceMetricsOverride", { width: 390, height: 780, deviceScaleFactor: 1, mobile: false });
     await cdp("Page.navigate", { url: home });
     assert.ok(await until(`document.readyState==="complete"&&!!document.querySelector(".bar .menu")`));
@@ -426,8 +431,8 @@ const checks = {
     await js(`document.querySelector(".bar .menu").click()`);
     assert.equal(await js(shown), true, "the button opens the links");
     assert.equal(await js(`document.querySelector(".bar .menu").getAttribute("aria-expanded")`), "true");
-    assert.equal(await js(`document.querySelectorAll("#links a").length`), 4);
-    assert.equal(await js(`[...document.querySelectorAll("#links a")].map(a=>a.getBoundingClientRect()).every(r=>r.height>0&&r.left>=0&&r.right<=innerWidth)`), true, "all four on screen");
+    assert.equal(await js(`document.querySelectorAll("#links a").length`), 5);
+    assert.equal(await js(`[...document.querySelectorAll("#links a")].map(a=>a.getBoundingClientRect()).every(r=>r.height>0&&r.left>=0&&r.right<=innerWidth)`), true, "all five on screen");
     await js(`document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape"}))`);
     assert.equal(await js(shown), false, "Escape closes them");
     assert.equal(await js(`document.querySelector(".bar .menu").getAttribute("aria-expanded")`), "false");
@@ -610,7 +615,7 @@ if (REAL) {
   };
   const hover = async () => {
     await cdp("Page.navigate", { url: home }); await wait(1500);
-    const at = await js(`(()=>{const r=document.querySelector('.hero a[href^="room.html"]').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()`);
+    const at = await js(`(()=>{const e=document.querySelector('.more a[href^="room.html"]');e.scrollIntoView({block:"center"});const r=e.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()`);
     await cdp("Input.dispatchMouseEvent", { type: "mouseMoved", ...at });
     await wait(900);
     return at;

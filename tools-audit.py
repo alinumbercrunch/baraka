@@ -274,7 +274,7 @@ for f, s in SRC.items():
         fail("footer", f"{f}: footer links to the page you are already on")
 
 # 12 ── the nav is copied into every page: all copies must match the expected one
-NAV = [("works.html", "作品"), ("donate.html", "寄付"),
+NAV = [("room.html", "Gallery"), ("works.html", "作品"), ("donate.html", "寄付"),
        ("about.html", "バラカについて"), ("enquiry.html", "お問い合わせ")]
 for f, s in SRC.items():
     bar = re.search(r'<nav class="bar"[^>]*>(.*?)</nav>', s, flags=re.S)
