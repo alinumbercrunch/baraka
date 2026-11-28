@@ -131,6 +131,14 @@ largest thing on every screen; each page has one large line and the rest is smal
 | lines | none between sections · `--hair` between rows |
 | header | four links: Gallery · 作品 · バラカについて · お問い合わせ. 寄付 waits in the footer until donations open. On a phone, one メニュー button (`nav.js`) |
 
+**Two typefaces, and no third**: Shippori Mincho (headings, titles, prices, quotes) and
+Zen Kaku Gothic New (everything else). No monospace anywhere; the audit (rule 15) fails
+the build if a third family is loaded. **Four colours**: ink `#333`, mute `#666`, paper,
+and 朱. The Gallery room keeps its own wall colours.
+
+**Nothing covers a work.** Not the artist's name in the Gallery, not a badge, not a
+label. Browser tests check this in every room, on laptop and phone.
+
 朱 never sits on a painting, on a button, or on a page's large line. The blue `--dim`
 is no longer used for content; it remains only as the keyboard focus ring.
 

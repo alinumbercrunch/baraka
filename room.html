@@ -24,7 +24,7 @@ const revealed=new Promise(done=>"onpagereveal" in window
     },{once:true}):done());
 </script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Shippori+Mincho:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="style.css">
 <style>
 html,body{height:100%}
@@ -120,13 +120,16 @@ body{display:flex; flex-direction:column}
 .facts-row>:nth-child(1){transition-delay:.08s}
 .facts-row>:nth-child(2){transition-delay:.16s}
 .facts-row>:nth-child(3){transition-delay:.24s}
-#cn{margin:auto 0; font-family:var(--min); font-weight:600; font-size:min(15vw,30svh);
+/* The name is the room's poster, set in the clear wall above the works. It used to be
+   twice this size and centred, which put it across the paintings until one was hovered:
+   the name in front of the art, on a site whose idea is the reverse. */
+#cn{margin:0 0 auto; font-family:var(--min); font-weight:600; font-size:min(6.5vw,9.5svh);
   line-height:1.02; letter-spacing:.02em; white-space:pre-line; overflow-wrap:anywhere; mix-blend-mode:var(--blend)}
 .facts-row{display:flex; flex:none; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:6px 20px}
 .facts-row p{margin:0}
 #cr{font-family:var(--min); font-size:clamp(18px,2.4vw,30px); letter-spacing:.06em}
 #ct{background:var(--shu); color:#fff; font-size:14px; letter-spacing:.1em; padding:4px 12px}
-#cd{color:var(--shu); font-family:var(--mono); font-size:15px; letter-spacing:.08em}
+#cd{color:var(--shu); font-family:var(--min); font-size:15px; letter-spacing:.08em}
 
 /* ── the panel: the work stays visible, whole, beside it ── */
 #panel{position:fixed; inset:0 0 0 auto; margin:0; width:340px; max-width:100%; height:100%; max-height:100%;
@@ -135,7 +138,7 @@ body{display:flex; flex-direction:column}
 .in{padding:22px 24px; min-height:100%; display:flex; flex-direction:column; gap:4px}
 #pi{display:none}
 #pt{font-family:var(--min); font-weight:600; font-size:24px; margin-top:6px}
-#pp{font-family:var(--mono); font-size:18px; margin:8px 0 0}
+#pp{font-family:var(--min); font-size:18px; margin:8px 0 0}
 .facts{margin:10px 0 0; border-top:1px solid var(--ink)}
 .facts div{display:flex; gap:12px; border-bottom:1px solid var(--rule); padding:7px 0; font-size:13px}
 .facts dt{flex:0 0 58px; font-size:12px; color:var(--mute)}

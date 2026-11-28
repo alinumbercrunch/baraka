@@ -347,6 +347,18 @@ for f, words in SETTLED.items():
         if w not in SRC[f]:
             fail("promise", f"{f}: doesn't say: {w}")
 
+# 15 ── two typefaces, and no third. A monospace face crept back in twice: once for
+#       prices, once for an email address. The site loads Shippori Mincho and Zen Kaku
+#       Gothic New and nothing else, so a third family is a download nobody reads.
+for f, s in SRC.items():
+    fams = re.findall(r"family=([A-Za-z+]+)", s)
+    if sorted(fams) != ["Shippori+Mincho", "Zen+Kaku+Gothic+New"]:
+        fail("type", f"{f}: loads {fams or 'no fonts'} - expected the two site faces only")
+    if "var(--mono)" in s or "monospace" in s:
+        fail("type", f"{f}: uses a monospace face")
+if "monospace" in sheet or "--mono" in sheet:
+    fail("type", "style.css: declares or uses a monospace face")
+
 # ── report
 print("=" * 62)
 print(f"  {len(PAGES)} pages audited")

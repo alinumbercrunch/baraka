@@ -490,6 +490,19 @@ const checks = {
     const card = id => `document.getElementById("${id}").textContent`, off = `document.getElementById("card").classList.contains("off")`;
     assert.ok(await until(`!${off}`), "shown on arrival");
     assert.equal(await js(card("cn")), "森\n柊");
+    // the art, before the name: in every room the name stands in clear wall, on no work
+    const covered = `(()=>{const hit=(a,b)=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom;
+      const r=document.createRange(); r.selectNodeContents(document.getElementById("cn"));
+      const lines=[...r.getClientRects()];
+      return [...document.querySelectorAll(".here .hung")].filter(w=>lines.some(n=>hit(n,w.getBoundingClientRect()))).length})()`;
+    for (const a of ["mori", "nakamura", "komatsu", "ishii"]) {
+      await js(`location.hash="#${a}"`);
+      assert.ok(await until(`!${off}&&!!document.querySelector(".here .hung")`, 4000), a + ": arrived");
+      await wait(900);
+      assert.equal(await js(covered), 0, a + ": the name covers a work");
+    }
+    await js(`location.hash="#mori"`);
+    assert.ok(await until(`!${off}&&${card("cn")}==="森\\n柊"`, 4000), "back in the first room");
     await js(`location.hash="#nakamura"`);
     assert.ok(await until(off), "leaves with the room");
     assert.ok(await until(`!${off}&&${card("cn")}==="中村あかり"`), "returns with the next");

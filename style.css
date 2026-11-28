@@ -9,8 +9,6 @@
   --edge:clamp(16px,4vw,48px);
   --mmpx:0.30;
   --jp:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
-  --disp:"Instrument Serif",Georgia,serif;
   --beat:.9s;
   --min:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
 }
@@ -35,13 +33,11 @@ body{overflow-x:clip; background:var(--paper); color:var(--ink); font-family:var
    ordinary Japanese breaking, where the lines are short enough that keep-all buys
    nothing anyway. */
 @media (max-width:480px){ body{word-break:normal} }
-/* prose at any width: the notice is a paragraph, not a headline */
 
 .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));
   padding-right:max(16px,env(safe-area-inset-right,0px)); max-width:1120px; margin:0 auto}
 h1,h2,h3{font-weight:500; margin:0; line-height:1.4}
 a{color:inherit}
-.fig{font-family:var(--mono); font-variant-numeric:tabular-nums}
 .en{font-family:var(--min); font-size:11px; letter-spacing:.09em;
   color:var(--mute); display:block; line-height:1.6}
 button{font:inherit; cursor:pointer}
@@ -61,7 +57,6 @@ body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-in
   text-decoration:none; border-bottom:1px solid transparent; padding:2px 0;
   transition:border-bottom-color calc(var(--beat)*.25)}
 .bar button:hover,.bar a:not(.mark):hover{border-bottom-color:var(--ink)}
-.bar b{font-weight:500; font-family:var(--mono); font-size:12px}
 /* the element selector is needed: .bar a:not(.mark) scores 0,2,1 and an attribute
    selector alone scores 0,2,0, so the plain link won and the page you were on was
    never marked. It did not show while every link carried the same line. */
@@ -76,12 +71,6 @@ body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-in
    may use them but not redefine them. */
 h1{font-family:var(--min); font-weight:600; font-size:clamp(26px,4vw,38px); line-height:1.35}
 h2{font-family:var(--min); font-weight:600; font-size:clamp(19px,2.4vw,24px); line-height:1.5}
-/* a heading inside a panel names a step or a tool, not a section of the page */
-.steps h2,.steps h3,.wallbox h2{font-family:var(--jp); font-weight:500;
-  font-size:15.5px; letter-spacing:0; line-height:1.6}
-/* the one exception, and it is named: an artist's name is the page, not a heading */
-.nameplate{font-family:var(--min); font-weight:600; letter-spacing:.05em;
-  font-size:clamp(40px,10vw,92px); line-height:1.1}
 /* ── how text is sized ───────────────────────────────────
    Ordinary paragraphs ran from 13px to 19px depending on which page you were
    on, across nine sizes in all. Three now, and a page may use them but not
@@ -93,12 +82,6 @@ h2{font-family:var(--min); font-weight:600; font-size:clamp(19px,2.4vw,24px); li
    are a voice rather than an instruction, and they are set in mincho to say so. */
 .plain{font-size:15px; line-height:1.95; max-width:32em}
 .plain b{font-weight:500}
-.sec{padding-block:34px 10px}
-.sec > header{display:flex; flex-wrap:wrap; align-items:baseline; gap:3px 12px; margin-bottom:8px}
-/* the eyebrow takes a row of its own so it sits above the title, as it does on
-   every other page, rather than beside it */
-.sec > header > .en{flex:1 0 100%}
-.lead{max-width:30em}
 .mute{color:var(--mute)}
 /* 朱 marks what is current and nothing else: this month, this page, still for sale.
    Its partner is .mute — what is past or finished stays grey, so a page says which
@@ -108,7 +91,6 @@ h2{font-family:var(--min); font-weight:600; font-size:clamp(19px,2.4vw,24px); li
 /* finished. Stated plainly in ink and never coloured, so that 朱 keeps meaning
    "you can still buy this". 完売 was ink at 9px on a badge and grey at 13px
    inline, which read as two different facts. */
-.done{color:var(--ink)}
 
 /* ── how one thing is told from the next ──────────────────
    Three kinds of line, and the first of them is none at all:
@@ -122,25 +104,6 @@ h2{font-family:var(--min); font-weight:600; font-size:clamp(19px,2.4vw,24px); li
 
    Everything the site draws should be one of those three. */
 
-/* ── artwork ───────────────────────────── */
-.art{flex:0 0 auto; position:relative;
-  width:calc(var(--w) * var(--mmpx) * 1px); height:calc(var(--h) * var(--mmpx) * 1px);
-  border:1px solid rgba(0,0,0,.28); box-shadow:3px 4px 0 rgba(0,0,0,.07);
-  transition:opacity .3s ease}
-.art img{position:absolute; inset:0; width:100%; height:100%; display:block; background:var(--sheet)}
-.art .sold{position:absolute; top:6px; right:6px; font-family:var(--mono); font-size:9px;
-  letter-spacing:.08em; color:var(--ink); border:1px solid var(--rule);
-  background:var(--sheet); padding:1px 5px}
-
-@keyframes reveal{
-  from{ opacity:0; clip-path:inset(42% 18% 42% 18%) }
-  to  { opacity:1; clip-path:inset(0 0 0 0) }
-}
-@supports (animation-timeline: view()){
-  @media not (prefers-reduced-motion){
-    .art{ animation:linear reveal both; animation-timeline:view(); animation-range:entry 22% cover 45% }
-  }
-}
 
 /* ── buttons ───────────────────────────── */
 .doors{display:flex; gap:12px; flex-wrap:wrap; margin-top:26px}
@@ -154,10 +117,7 @@ h2{font-family:var(--min); font-weight:600; font-size:clamp(19px,2.4vw,24px); li
 .door.ghost:hover{border-color:var(--ink)}
 
 /* ── misc ──────────────────────────────── */
-.contact{border:1px solid var(--rule); padding:16px 18px; margin-top:26px; max-width:30em}
-.contact b{display:block; font-weight:500; font-size:15px; margin:3px 0 8px}
-.sel{-webkit-user-select:all; user-select:all; font-family:var(--mono); font-size:15px}
-.note{border:1px dashed var(--rule); padding:12px 15px; margin-top:30px; font-size:12.5px; color:var(--mute)}
+.sel{-webkit-user-select:all; user-select:all}
 footer{margin-top:22px; padding-bottom:36px; color:var(--mute); font-size:12px;
   border-top:1px solid var(--hair); padding-top:16px;
   display:flex; gap:18px; flex-wrap:wrap; align-items:baseline}
@@ -168,17 +128,6 @@ footer .social{margin-left:auto; display:inline-flex; align-items:center; gap:10
 footer .social .en{display:inline; font-size:11px}
 footer .social a{display:inline-flex; color:var(--mute); transition:color calc(var(--beat)*.25)}
 footer .social a:hover,footer .social a:focus-visible{color:var(--ink)}
-input[type="number"]{font-family:var(--mono); font-size:15px; width:88px; padding:6px 8px;
-  background:var(--sheet); color:var(--ink); border:1px solid var(--rule)}
-input[type="text"]{font-family:var(--jp); font-size:13px; width:110px; padding:4px 7px;
-  background:var(--sheet); color:var(--ink); border:1px solid var(--rule)}
-table{width:100%; border-collapse:collapse; font-size:12.5px}
-th{text-align:left; font-weight:400; border-bottom:1px solid var(--ink);
-  padding:7px 10px 5px; white-space:nowrap; vertical-align:bottom}
-td{border-bottom:1px solid var(--hair); padding:9px 10px; white-space:nowrap}
-tbody tr:hover{background:var(--ink); color:var(--sheet)}
-tbody tr:hover .mute,tbody tr:hover .fig{color:var(--sheet)}
-.scroller{overflow-x:auto}
 
 /* prototype warning band */
 .protobar{position:relative; z-index:30; word-break:normal; background:var(--sheet); color:var(--mute);
@@ -187,10 +136,6 @@ tbody tr:hover .mute,tbody tr:hover .fig{color:var(--sheet)}
 .protobar b{font-weight:500}
 .protobar .pe{margin-left:.8em}
 
-/* ── full-bleed breakout ── */
-
-
-.tax{display:block; font-size:12.5px; color:var(--mute); line-height:1.75; margin-top:9px}
 /* On a 375px phone the prototype notice took 64px and the six-item nav wrapped to
    99px: a quarter of the screen spent before any content, which is what pushed the
    Gallery button off the first screen there. Nothing is removed — the notice says
