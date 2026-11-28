@@ -567,6 +567,15 @@ const checks = {
     assert.equal(await js(`document.querySelectorAll(".wall").length`), 1);
     assert.equal(await js(`document.querySelectorAll(".here .hung").length`), 3);
     assert.ok(await js(`document.getElementById("stage").scrollWidth>document.getElementById("stage").clientWidth`));
+    // the art, before the name: on the flat wall nothing of the title card may sit on a work
+    assert.ok(await until(`!document.getElementById("card").classList.contains("off")`), "the card has arrived");
+    assert.deepEqual(await js(`(()=>{
+      const hit=(a,b)=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom;
+      const works=[...document.querySelectorAll(".here .hung")].map(e=>e.getBoundingClientRect());
+      return [...document.querySelectorAll("#cn,#cr,#ct,#cd")]
+        .filter(e=>getComputedStyle(e).visibility!=="hidden"&&e.textContent.trim())
+        .filter(e=>works.some(w=>hit(e.getBoundingClientRect(),w))).map(e=>e.id)})()`), [], "these parts of the card cover a work");
+    assert.ok(await js(`document.getElementById("ttl").textContent.includes("森")`), "the heading above the wall still names the artist");
     await js(`location.hash="#mori/BK-014"`);
     await until(open);
     assert.ok(await js(`document.getElementById("pi").getBoundingClientRect().height>0`));

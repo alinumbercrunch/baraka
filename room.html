@@ -161,6 +161,11 @@ body{display:flex; flex-direction:column}
   .lab{font-size:calc(66 * var(--u)); width:calc(460 * var(--u))}
   #panel{inset:auto 0 0 0; width:100%; height:auto; max-height:88svh; border-left:0; border-top:1px solid var(--rule)}
   #pi{display:block; width:auto; max-width:100%; max-height:32svh; margin:0 auto 8px}
+  /* In the room the name stands on the side wall, beside the work. A phone has one flat
+     wall, so the same place on the screen is the painting itself, and there is no hover
+     to make the name step aside. The heading above the wall already gives the name, so
+     here it is not drawn. It keeps its space, which holds the details at the foot. */
+  #cn{visibility:hidden}
 }
 </style>
 </head>
