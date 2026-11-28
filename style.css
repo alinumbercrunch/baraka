@@ -230,7 +230,7 @@ tbody tr:hover .mute,tbody tr:hover .fig{color:var(--sheet)}
 .artist .tiles{margin-top:clamp(10px,2vw,24px)}
 
 /* ── redesign A: the parts every page shares ──────────────
-   Five links, and on a phone one button that opens them (nav.js). Seven links wrapped
+   Four links, and on a phone one button that opens them (nav.js). Seven links wrapped
    to two rows on a phone, which is a quarter of the first screen spent on a menu. */
 .links{display:flex; gap:26px; align-items:center}
 .bar .menu{display:none; border:1px solid currentcolor; font-size:13px; padding:7px 14px}

@@ -422,7 +422,7 @@ const checks = {
     }
     assert.equal(await js(`document.querySelectorAll("#form input, #form textarea, #form select").length`), 5, "five fields");
   },
-  "a phone gets one menu button, and it opens and closes the five links": async () => {
+  "a phone gets one menu button, and it opens and closes the four links": async () => {
     await cdp("Emulation.setDeviceMetricsOverride", { width: 390, height: 780, deviceScaleFactor: 1, mobile: false });
     await cdp("Page.navigate", { url: home });
     assert.ok(await until(`document.readyState==="complete"&&!!document.querySelector(".bar .menu")`));
@@ -431,8 +431,8 @@ const checks = {
     await js(`document.querySelector(".bar .menu").click()`);
     assert.equal(await js(shown), true, "the button opens the links");
     assert.equal(await js(`document.querySelector(".bar .menu").getAttribute("aria-expanded")`), "true");
-    assert.equal(await js(`document.querySelectorAll("#links a").length`), 5);
-    assert.equal(await js(`[...document.querySelectorAll("#links a")].map(a=>a.getBoundingClientRect()).every(r=>r.height>0&&r.left>=0&&r.right<=innerWidth)`), true, "all five on screen");
+    assert.equal(await js(`document.querySelectorAll("#links a").length`), 4);
+    assert.equal(await js(`[...document.querySelectorAll("#links a")].map(a=>a.getBoundingClientRect()).every(r=>r.height>0&&r.left>=0&&r.right<=innerWidth)`), true, "all four on screen");
     await js(`document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape"}))`);
     assert.equal(await js(shown), false, "Escape closes them");
     assert.equal(await js(`document.querySelector(".bar .menu").getAttribute("aria-expanded")`), "false");

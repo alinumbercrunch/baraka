@@ -129,7 +129,7 @@ largest thing on every screen; each page has one large line and the rest is smal
 | body | 15px · small 12.5px · eyebrow `.en` 11px |
 | hue | 朱 `--shu` only. It marks what is current, and at most one key line per page |
 | lines | none between sections · `--hair` between rows |
-| header | five links: Gallery · 作品 · 寄付 · バラカについて · お問い合わせ. On a phone, one メニュー button (`nav.js`) |
+| header | four links: Gallery · 作品 · バラカについて · お問い合わせ. 寄付 waits in the footer until donations open. On a phone, one メニュー button (`nav.js`) |
 
 朱 never sits on a painting, on a button, or on a page's large line. The blue `--dim`
 is no longer used for content; it remains only as the keyboard focus ring.
