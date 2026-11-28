@@ -12,237 +12,126 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Shippori+Mincho:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="style.css">
 <style>
-.head{padding-block:34px 0}
-.head h1{margin-top:6px}
-.head p{margin:10px 0 0; font-size:15px; color:var(--mute); line-height:1.9; max-width:32em}
-
-/* what happens next — stated before the form, not after */
-.steps{display:grid; grid-template-columns:repeat(auto-fit,minmax(205px,1fr)); gap:18px;
-  background:var(--sheet); padding-inline:clamp(14px,2.5vw,22px);
-  border-radius:1px;
-  margin-top:26px; padding-block:22px}
-.steps .n{font-family:var(--mono); font-size:11px; letter-spacing:.14em; color:var(--dim)}
-.steps h2{margin-top:5px}
-.steps p{margin:5px 0 0; font-size:15px; color:var(--mute); line-height:1.85}
-
-form{margin-top:30px; max-width:36em}
-fieldset{border:0; padding:0; margin:0 0 26px}
-legend{font-size:12px; color:var(--mute); font-family:var(--mono); letter-spacing:.1em;
-  text-transform:uppercase; padding:0 0 10px}
-.f{margin-bottom:16px}
-.f label{display:block; font-size:12.5px; margin-bottom:5px}
-.f .opt{color:var(--mute); font-size:12.5px; margin-left:6px}
-.f input[type="text"],.f input[type="email"],.f input[type="tel"],.f textarea,.f select{
-  width:100%; font-family:var(--jp); font-size:15px; padding:10px 12px;
+form{margin-top:8px; max-width:36em}
+.f{margin-bottom:18px}
+.f label{display:block; font-size:12.5px; margin-bottom:6px}
+.f input,.f textarea,.f select{width:100%; font-family:var(--jp); font-size:16px; padding:11px 12px;
   background:var(--sheet); color:var(--ink); border:1px solid var(--rule); border-radius:0}
-.f textarea{min-height:110px; line-height:1.8; resize:vertical}
-.f input:focus-visible,.f textarea:focus-visible,.f select:focus-visible{
-  outline:3px solid var(--dim); outline-offset:0; border-color:var(--dim)}
-.f .hint{font-size:12.5px; color:var(--mute); margin-top:5px; line-height:1.7}
-.check{display:flex; gap:11px; align-items:flex-start; border:1px solid var(--rule);
-  padding:14px 16px; margin-bottom:16px}
-.check input{margin-top:4px; width:17px; height:17px; accent-color:var(--dim); flex:0 0 auto}
-.check b{display:block; font-weight:500; font-size:15px}
-.check span{font-size:12.5px; color:var(--mute); line-height:1.8; display:block; margin-top:3px}
-.picked{border:1px solid var(--rule); background:var(--sheet); padding:14px 16px; margin-bottom:16px}
-.picked .row{display:flex; gap:10px; align-items:center; flex-wrap:wrap;
-  padding:7px 0; border-bottom:1px solid var(--hair); font-size:12.5px}
-.picked .row:last-child{border-bottom:0}
-.picked .no{font-family:var(--mono); font-size:11px; color:var(--mute); flex:0 0 58px}
-.picked input[type="text"]{flex:1 1 130px; font-size:12.5px; padding:5px 8px;
-  background:var(--paper); border:1px solid var(--rule); color:var(--ink); font-family:var(--jp)}
-.picked .none{font-size:12.5px; color:var(--mute); line-height:1.8}
-.send{font-size:15px; padding:14px 30px; background:var(--ink); color:var(--sheet);
-  border:1px solid var(--ink); cursor:pointer}
+.f textarea{min-height:120px; line-height:1.8; resize:vertical}
+.f input:focus-visible,.f textarea:focus-visible,.f select:focus-visible{outline:3px solid var(--dim);
+  outline-offset:0; border-color:var(--dim)}
+.picked{margin-bottom:18px; font-size:15px}
+.picked div{border-bottom:1px solid var(--hair); padding:9px 0}
+.send{font-size:15px; padding:14px 30px; background:var(--ink); color:var(--sheet); border:1px solid var(--ink)}
 .send:hover{background:transparent; color:var(--ink)}
-.out{border:1px solid var(--rule); padding:18px 20px; margin-top:24px}
-.out b{display:block; font-weight:500; font-size:15.5px; margin-bottom:8px}
-.out textarea{width:100%; min-height:220px; font-family:var(--mono); font-size:12px;
-  line-height:1.75; padding:12px; background:var(--sheet); color:var(--ink); border:1px solid var(--rule)}
-.out .how{font-size:12.5px; line-height:1.95; margin:12px 0 0}
-.out .big{font-family:var(--mono); font-size:16px; -webkit-user-select:all; user-select:all}
-.ok{font-size:12.5px; color:var(--dim); margin-top:8px; min-height:1.4em}
+.out{margin-top:34px; max-width:36em}
+.out textarea{width:100%; min-height:200px; font-family:var(--jp); font-size:15px; line-height:1.8; padding:12px;
+  background:var(--sheet); color:var(--ink); border:1px solid var(--rule)}
+.ok{font-size:12.5px; color:var(--shu); margin-top:8px; min-height:1.4em}
 </style>
 </head>
 <body>
-<div class="protobar">これは<b>プロトタイプ</b>です。作家名・作品名・価格はすべて架空のサンプルです。送信先のメールアドレスも仮のものです。<span class="pe">Prototype. The contact details are not real.</span></div>
+<div class="protobar">これは<b>プロトタイプ</b>です。作家名・作品名・価格はすべて架空のサンプルです。画像はパブリックドメインの美術館所蔵作品を仮に使用しています。<span class="pe">This is a prototype. Artists, titles and prices are fictional samples.</span></div>
 <div class="wrap">
   <nav class="bar" aria-label="サイト内のページ">
     <a class="mark" href="index.html">BARAKA<small>バラカ</small></a>
-    <a href="room.html">Gallery</a>
-    <a href="works.html">すべての作品</a>
-    <a href="artists.html">作家一覧</a>
-    <a href="trade.html">法人・設計の方へ</a>
-    <a href="donate.html">寄付</a>
-    <a href="about.html">バラカについて</a>
-    <a href="enquiry.html" aria-current="page"><b>お問い合わせ</b></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="links">メニュー</button>
+    <div class="links" id="links">
+      <a href="works.html">作品</a>
+      <a href="donate.html">寄付</a>
+      <a href="about.html">バラカについて</a>
+      <a href="enquiry.html" aria-current="page">お問い合わせ</a>
+    </div>
   </nav>
 
-  <header class="head">
+  <header class="top">
     <span class="en">Enquire</span>
     <h1>お問い合わせ</h1>
-    <p>作品のご相談、お見積り、2週間のお取り置き。どれもこのフォームからお送りいただけます。はじめてのご連絡でも、作品番号だけで結構です。</p>
+    <p>作品のご相談は、こちらからどうぞ。作品番号だけでも結構です。</p>
   </header>
 
-  <section class="steps">
-    <div><span class="n">01</span><h2>1営業日以内にご返信します</h2>
-      <p>担当者からお返事します。平日10:00–18:00。</p></div>
-    <div><span class="n">02</span><h2>ご希望なら、その場でお取り置き</h2>
-      <p>2週間お取り置きします。その間は他所で販売しないよう、作家にお願いします。</p></div>
-    <div><span class="n">03</span><h2>お見積りをお送りします</h2>
-      <p>作品代金のお見積りです。配送は作家から別にご案内します（費用はお買い上げの方のご負担）。取り付けは承っておりません。請求書払い、インボイス対応。</p></div>
-  </section>
-
   <form id="form" novalidate>
-    <fieldset>
-      <legend>お問い合わせの内容</legend>
-
-      <div class="picked" id="picked"></div>
-
-      <div class="f">
-        <label for="numbers">作品番号<span class="opt">（分かる場合）</span></label>
-        <input type="text" id="numbers" name="numbers" placeholder="BK-014, BK-052">
-        <p class="hint">作品ページの「作品番号」をご記入ください。複数可。</p>
-      </div>
-
-      <label class="check">
-        <input type="checkbox" id="hold" name="hold">
-        <span><b>2週間のお取り置きを希望する</b>
-        <span>その間は他所で販売しないよう、作家にお願いします。</span></span>
-      </label>
-
-      <div class="f">
-        <label for="wall">壁の寸法<span class="opt">（任意・だいたいで結構です）</span></label>
-        <input type="text" id="wall" name="wall" placeholder="幅 3400 × 高 2450 mm">
-      </div>
-
-      <div class="f">
-        <label for="msg">ご相談内容<span class="opt">（任意）</span></label>
-        <textarea id="msg" name="msg" placeholder="お部屋の様子、ご予算、ご希望の納期など。お写真は返信メールに添付いただけます。"></textarea>
-      </div>
-    </fieldset>
-
-    <fieldset>
-      <legend>ご連絡先</legend>
-      <div class="f">
-        <label for="kind">お客様の区分</label>
-        <select id="kind" name="kind">
-          <option>設計事務所・デザイン会社</option>
-          <option>工務店・内装会社</option>
-          <option>不動産会社</option>
-          <option>個人のお客様</option>
-          <option>その他</option>
-        </select>
-      </div>
-      <div class="f">
-        <label for="company">会社名<span class="opt">（個人の方は不要です）</span></label>
-        <input type="text" id="company" name="company">
-      </div>
-      <div class="f">
-        <label for="name">お名前</label>
-        <input type="text" id="name" name="name" autocomplete="name">
-      </div>
-      <div class="f">
-        <label for="email">メールアドレス</label>
-        <input type="email" id="email" name="email" autocomplete="email" inputmode="email">
-      </div>
-      <div class="f">
-        <label for="tel">お電話番号<span class="opt">（任意）</span></label>
-        <input type="tel" id="tel" name="tel" autocomplete="tel" inputmode="tel">
-      </div>
-    </fieldset>
-
+    <div class="picked" id="picked"></div>
+    <div class="f">
+      <label for="numbers">作品番号（分かる場合）</label>
+      <input type="text" id="numbers" name="numbers" placeholder="BK-014">
+    </div>
+    <div class="f">
+      <label for="msg">ご相談内容</label>
+      <textarea id="msg" name="msg"></textarea>
+    </div>
+    <div class="f">
+      <label for="kind">お客様の区分</label>
+      <select id="kind" name="kind">
+        <option>個人</option>
+        <option>設計・デザイン</option>
+        <option>不動産</option>
+        <option>作家</option>
+        <option>その他</option>
+      </select>
+    </div>
+    <div class="f">
+      <label for="name">お名前</label>
+      <input type="text" id="name" name="name" autocomplete="name">
+    </div>
+    <div class="f">
+      <label for="email">メールアドレス</label>
+      <input type="email" id="email" name="email" autocomplete="email" inputmode="email">
+    </div>
     <button type="submit" class="send">内容をまとめる</button>
     <p class="ok" id="ok"></p>
   </form>
 
   <section class="out" id="out" hidden>
-    <b>この内容をお送りください</b>
+    <h2>この内容をメールでお送りください</h2>
+    <p class="plain"><span class="sel">hello@baraka.art</span></p>
     <textarea id="body" readonly aria-label="お問い合わせ内容"></textarea>
-    <p class="how">下のボタンでコピーして、メールまたはお電話でお送りください。</p>
-    <div class="doors" style="margin-top:12px">
-      <button type="button" class="door" id="copy">内容をコピー</button>
-    </div>
+    <div class="doors"><button type="button" class="door" id="copy">内容をコピー</button></div>
     <p class="ok" id="ok2"></p>
-    <p class="how" style="margin-top:14px">
-      <span class="big">hello@baraka.art</span><br>
-      <span class="en" style="margin-top:6px">平日 10:00–18:00</span>
-    </p>
   </section>
 
-  <div class="note"><b>プロトタイプ</b>／Prototype. 現在このフォームは送信されません。内容をまとめてコピーする機能のみ動作します。<br>
-    This form does not send yet — it assembles your enquiry so you can copy it.</div>
+  <p class="fine">プロトタイプのため、このフォームはまだ送信されません。内容をまとめてコピーできます。</p>
 
   <footer>
     <span>BARAKA</span>
-    <a href="index.html">ホーム</a>
-    <a href="works.html">すべての作品</a>
-    <a href="artists.html">作家一覧</a>
-    <a href="trade.html">設計・不動産の方へ</a>
+    <a href="works.html">作品</a>
+    <a href="trade.html">法人・設計の方へ</a>
     <a href="join.html">作家の方へ</a>
-    <a href="about.html">バラカについて</a>
+    <a href="faq.html">よくある質問</a>
     <a href="donate.html">寄付</a>
+    <a href="about.html">バラカについて</a>
     <span class="social"><span class="en">フォローする</span><a href="https://www.instagram.com/bara_ka1031/" target="_blank" rel="noopener me" aria-label="Instagram（別のタブで開きます）" title="Instagram"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.threads.com/@bara_ka1031" target="_blank" rel="noopener me" aria-label="Threads（別のタブで開きます）" title="Threads"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.59 12c.026 3.086.717 5.496 2.056 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221Z"/></svg></a></span>
   </footer>
 </div>
 
 <script src="works.js"></script>
 <script>
-const title=no=>(byNo(no)||{}).t||"";
-
-/* a work number can arrive in the link: enquiry.html#bk014 */
+/* A work number can arrive in the link (enquiry.html#bk014) or from the list kept in
+   the Gallery. Both are untrusted: the hash is matched against a strict pattern, a
+   saved number is shown only if it names a real work, and everything reaches the
+   page through textContent. */
 const h=(location.hash||"").replace("#","").toUpperCase();
-const fromLink = /^BK\d{3}$/.test(h) ? h.slice(0,2)+"-"+h.slice(2) : null;
-
-/* or from the list built on the works page */
-const picked=loadPicks();
-{ const s=loadStore(); if(s.w&&s.h) document.getElementById("wall").value="幅 "+s.w+" × 高 "+s.h+" mm"; }
-
-const keys=Object.keys(picked);
+const fromLink=/^BK\d{3}$/.test(h) ? byNo(h.slice(0,2)+"-"+h.slice(2)) : null;
+const works=fromLink ? [fromLink] : Object.keys(loadPicks()).map(byNo).filter(Boolean);
 const box=document.getElementById("picked");
-if(keys.length){
-  box.innerHTML='<p class="hint" style="margin:0 0 8px">作品ページで選んだ作品です。お部屋の名前を入れておくと、お見積りが早くなります。</p>'+
-    keys.map(n=>'<div class="row"><span class="no">'+n+'</span><span>'+title(n)+'</span>'+
-      '<input type="text" data-room="'+n+'" aria-label="'+n+' の部屋名" placeholder="部屋名（例 201号室）" value="'+((picked[n]&&picked[n].room)||"")+'"></div>').join("");
-} else if(fromLink){
-  box.innerHTML='<div class="row"><span class="no">'+fromLink+'</span><span>'+title(fromLink)+'</span></div>';
-  document.getElementById("numbers").value=fromLink;
-} else {
-  box.innerHTML='<p class="none">作品が決まっている場合は下に番号をご記入ください。まだお決まりでなくても結構です。</p>';
-}
-box.querySelectorAll("input[data-room]").forEach(i=>i.addEventListener("input",()=>{
-  if(picked[i.dataset.room]) picked[i.dataset.room].room=i.value;
-}));
+works.forEach(k=>{ const d=document.createElement("div"); d.textContent=k.no+"　"+k.t+"（"+k.a+"）"; box.append(d); });
+if(works.length) document.getElementById("numbers").value=works.map(k=>k.no).join(", ");
 
 const v=id=>(document.getElementById(id).value||"").trim();
 document.getElementById("form").addEventListener("submit",e=>{
   e.preventDefault();
   const ok=document.getElementById("ok");
   if(!v("name") || !v("email")){
-    ok.textContent="お名前とメールアドレスをご記入ください。"; ok.style.color="var(--shu)";
+    ok.textContent="お名前とメールアドレスをご記入ください。";
     document.getElementById(v("name")?"email":"name").focus(); return;
   }
   ok.textContent="";
-  const L=[];
-  L.push("BARAKA お問い合わせ","");
-  const ks=Object.keys(picked);
-  if(ks.length){
-    L.push("【ご相談の作品】");
-    ks.forEach(n=>L.push("  "+n+"  "+title(n)+((picked[n]&&picked[n].room)?"  ／ "+picked[n].room:"")));
-  } else if(v("numbers")) L.push("【ご相談の作品】","  "+v("numbers"));
-  L.push("");
-  if(document.getElementById("hold").checked)    L.push("・2週間のお取り置きを希望します");
-  if(v("wall")) L.push("・壁の寸法："+v("wall"));
-  if(v("msg"))  L.push("", "【ご相談内容】", v("msg"));
-  L.push("", "【ご連絡先】",
-    "  区分：" + v("kind"),
-    v("company") ? "  会社名：" + v("company") : null,
-    "  お名前：" + v("name"),
-    "  メール：" + v("email"),
-    v("tel") ? "  電話：" + v("tel") : null);
-  const text=L.filter(x=>x!==null).join("\n");
+  const L=["BARAKA お問い合わせ",""];
+  if(v("numbers")) L.push("作品番号："+v("numbers"));
+  L.push("区分："+v("kind"),"お名前："+v("name"),"メール："+v("email"));
+  if(v("msg")) L.push("",v("msg"));
+  document.getElementById("body").value=L.join("\n");
   const out=document.getElementById("out");
-  document.getElementById("body").value=text;
   out.hidden=false;
   out.scrollIntoView({behavior:"smooth",block:"start"});
 });
@@ -257,5 +146,6 @@ document.getElementById("copy").addEventListener("click",()=>{
   }catch(err){ ta.select(); done("上の文章を選択してコピーしてください。"); }
 });
 </script>
+<script src="nav.js"></script>
 </body>
 </html>

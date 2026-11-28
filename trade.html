@@ -11,164 +11,56 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Shippori+Mincho:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="style.css">
-<style>
-.block{padding-block:clamp(38px,6vh,68px); scroll-margin-top:90px}
-#realestate{background:var(--sheet); box-shadow:0 0 0 100vmax var(--sheet); clip-path:inset(0 -100vmax)}
-.pick{margin-top:20px}
-.block h2{letter-spacing:.03em}
-.block .sub{font-size:12.5px; color:var(--mute); margin-top:4px}
-.big{font-size:clamp(18px,2.4vw,23px); line-height:1.7; font-weight:500; max-width:22em; margin-top:22px}
-.steps{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:24px; margin-top:28px}
-.steps .no{font-family:var(--mono); font-size:11px; color:var(--dim); letter-spacing:.1em}
-.steps h3{margin-top:4px}
-.steps p{margin:6px 0 0; font-size:15px; color:var(--mute)}
-.money{margin-top:28px; max-width:30em}
-.money tr td:last-child{text-align:right; font-family:var(--mono); font-variant-numeric:tabular-nums}
-.money .me td{border-bottom:1px solid var(--ink)}
-.points{margin-top:22px; padding:0; list-style:none; max-width:32em}
-.points li{border-bottom:1px solid var(--hair); padding:10px 0; font-size:15px;
-  display:flex; gap:14px; align-items:baseline}
-.points li span:first-child{font-family:var(--mono); font-size:10.5px; color:var(--mute);
-  letter-spacing:.08em; flex:0 0 76px}
-.tax{font-size:12.5px; color:var(--mute); margin-top:8px; display:block; line-height:1.7}
-.promise{font-family:var(--min); border-left:2px solid var(--ink); padding-left:18px; margin-top:24px;
-  font-size:clamp(18px,2.4vw,23px); line-height:1.9; max-width:22em}
-</style>
 </head>
 <body>
 <div class="protobar">これは<b>プロトタイプ</b>です。作家名・作品名・価格はすべて架空のサンプルです。画像はパブリックドメインの美術館所蔵作品を仮に使用しています。<span class="pe">This is a prototype. Artists, titles and prices are fictional samples.</span></div>
-
 <div class="wrap">
   <nav class="bar" aria-label="サイト内のページ">
     <a class="mark" href="index.html">BARAKA<small>バラカ</small></a>
-    <a href="room.html">Gallery</a>
-    <a href="works.html">すべての作品</a>
-    <a href="artists.html">作家一覧</a>
-    <a href="trade.html" aria-current="page">法人・設計の方へ</a>
-    <a href="donate.html">寄付</a>
-    <a href="about.html">バラカについて</a>
-    <a href="enquiry.html"><b>お問い合わせ</b></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="links">メニュー</button>
+    <div class="links" id="links">
+      <a href="works.html">作品</a>
+      <a href="donate.html">寄付</a>
+      <a href="about.html">バラカについて</a>
+      <a href="enquiry.html">お問い合わせ</a>
+    </div>
   </nav>
 
-  <header style="padding-block:28px 0">
-    <span class="en">For designers, companies and artists</span>
-    <h1 style="margin-top:6px">法人・設計の方へ</h1>
-    <p style="margin:10px 0 0;font-size:15px;color:var(--mute);line-height:1.9;max-width:32em">卸価格でのお取引、複数のお部屋へのまとめた納品、そして作家の方の掲載条件について。</p>
-    <div class="doors pick">
-      <a class="door ghost" href="#designer">設計・デザインの方へ</a>
-      <a class="door ghost" href="#realestate">不動産会社の方へ</a>
-      <a class="door ghost" href="#artist">作家の方へ</a>
-    </div>
+  <header class="top">
+    <span class="en">For designers and companies</span>
+    <h1>照明や家具と同じように、<br>卸価格で。</h1>
+    <p>設計・デザイン・不動産の方は、定価の<span class="now">20%引き</span>でお買い上げいただけます。</p>
   </header>
 
-  <!-- ───────── designers ───────── -->
-  <section class="block" id="designer">
-    <span class="en">For designers and architects</span>
-    <h2>設計・デザインの方へ</h2>
-    <p class="sub">インテリアデザイナー・建築設計事務所・工務店の皆さまへ</p>
+  <div class="facts">
+    <div><span class="k">定価</span><span>¥180,000</span></div>
+    <div><span class="k">卸価格</span><span>¥144,000（20%引き）</span></div>
+  </div>
 
-    <p class="big">照明や家具と同じように、卸価格でお買い上げいただけます。</p>
-    <p class="lead">作品を探す時間も、ご提案の手間もかかります。その分の利益が出なければ、アートは選ばれません。だから<b>成功報酬ではなく、卸価格</b>でお出しします。照明器具や家具と同じ仕入れですので、施主様にもそのままご説明いただけます。</p>
-    <ul class="points" style="margin-top:22px">
-      <li><span>すること</span><span>お部屋に合う作品をお選びしてご提案します。ご注文をお受けし、<b>作品代金のお支払いと請求書の発行</b>まで引き受けます。作家との連絡もこちらで行います。</span></li>
-      <li><span>しないこと</span><span><b>梱包・配送・取り付けは行いません。</b>バラカが作品に触れることはありません。配送は作家が手配し、費用はお買い上げの方のご負担です。取り付けは御社または施工会社にお願いします。</span></li>
-    </ul>
+  <ul class="points">
+    <li>配送は作家が手配します。送料はお買い上げの方のご負担です。</li>
+    <li>取り付けは行っていません。</li>
+    <li>お届けまでの破損は、作家の責任です。</li>
+  </ul>
 
-    <div class="steps">
-      <div><span class="no">01</span><h3>部屋の条件をお送りください</h3>
-        <p>壁の寸法、写真、全体のトーン。図面でも、スマートフォンの写真でも構いません。</p></div>
-      <div><span class="no">02</span><h3>3〜5点を選んでお返しします</h3>
-        <p>なぜその部屋に合うのかを添えて。検索していただく必要はありません。</p></div>
-      <div><span class="no">03</span><h3>通常の仕入れとして</h3>
-        <p>卸価格でお買い上げいただき、施主様にはご自身の見積に含めてご請求ください。照明や家具と同じ扱いです。</p></div>
-    </div>
-
-    <div class="doors"><a class="door ghost" href="works.html">作品を見る</a></div>
-
-    <table class="money">
-      <tbody>
-      <tr><td>定価（施主様のお支払い）</td><td>¥180,000</td></tr>
-      <tr class="me"><td><b>卸価格（御社のお支払い）</b></td><td><b>¥144,000</b></td></tr>
-      <tr><td><b>御社の利益</b></td><td><b>¥36,000 ／ 20%</b></td></tr>
-      </tbody>
-    </table>
-    <p class="tax" style="margin-top:10px">定価は作家が定めた価格で、どこで購入されても同じです。年間5点以上お取り扱いいただく場合は<b>25%</b>とさせていただきます。</p>
-    <p class="tax">施主様への見積書は<b>2行</b>になります。作品代（バラカからご請求）と、配送費（作家からご請求）です。
-      配送費は仮押さえのときにお取りしますので、お取り置きの2週間のうちに見積書を仕上げていただけます。</p>
-
-    <ul class="points">
-      <li><span>登録</span><span>無料。年会費もありません。</span></li>
-      <li><span>仮押さえ</span><span><b>2週間お取り置きできます。</b>その間は他所で販売しないよう、作家にお願いします。お届け先をいただければ、<b>3営業日以内に作家の配送見積りをお伝えします。</b></span></li>
-      <li><span>納期</span><span>納品日は作家と調整します。受注制作は作品ごとに明記します。</span></li>
-      <li><span>額装</span><span>額装の有無を作品ごとに記載します。額縁は御社でご指定いただけます。</span></li>
-      <li><span>重量・取付方法</span><span>重量、石膏ボードへのアンカーや下地補強の要否を作品ごとに記載します。取り付けと耐震対策は、御社または施工会社にお願いします。</span></li>
-      <li><span>配送</span><span>作家が手配します。費用は<b>お買い上げの方のご負担</b>で、作家から作品代金とは別にご請求します。大きな作品には配送保険をおすすめしています。</span></li>
-      <li><span>破損</span><span>お届けまでの破損は<b>作家の責任</b>です。到着時に破損していた場合は、<b>受け取りから3日以内</b>に梱包のままお写真をお送りください。作品代金は納品が確認できるまでバラカがお預かりしていますので、<b>そのまま全額ご返金します。</b>作家への立て替えやご請求は発生しません。</span></li>
-      <li><span>下見・返品</span><span>現物の確認は作家にご相談ください。掲載した寸法・技法と違っていた場合は、バラカが返金します。お気に召さなかった場合のご返品は承っておりません。</span></li>
-      <li><span>お支払い</span><span>作品代金は請求書払い。適格請求書（インボイス）を発行します。配送費は作家からの別のご請求になります。</span></li>
-      <li><span>資料</span><span>高解像度画像と仕様書をお渡しします。ご提案資料にそのままお使いください。</span></li>
-    </ul>
-  </section>
-
-  <!-- ───────── real estate ───────── -->
-  <section class="block" id="realestate">
-    <span class="en">For real-estate companies</span>
-    <h2>不動産会社の方へ</h2>
-    <p class="sub">分譲・賃貸・モデルルーム・内見用のお部屋に</p>
-
-    <p class="big">20部屋とロビー。まとめて1回のご相談で。</p>
-    <p class="lead">お部屋ごとに作品を選び、部屋名をつけて一覧にできます。合計金額、重量、取付方法まで1枚にまとまった状態でお送りいただけます。</p>
-    <ul class="points" style="margin-top:22px">
-      <li><span>すること</span><span>お部屋の数だけ作品をお選びします。ご注文と<b>作品代金のご請求は、何人の作家の作品でも1枚にまとめます。</b>作家との連絡もこちらで行います。</span></li>
-      <li><span>しないこと</span><span><b>梱包・配送・取り付けは行いません。</b>20部屋あれば取り付けも20か所です。施工会社の手配は御社にお願いします。作品の重量と取付方法は全点に記載していますので、そのままお渡しいただけます。</span></li>
-    </ul>
-
-    <ul class="points">
-      <li><span>重量・取付方法</span><span>石膏ボードにアンカーが必要か、下地補強が要るか。全作品に記載しています。取り付けと耐震対策は御社の施工会社にお願いします。</span></li>
-      <li><span>価格帯</span><span>〜10万円／10〜20万円／20〜30万円でお選びいただけます。</span></li>
-      <li><span>モデルルーム・内見</span><span>作家は用途を選べます。<b>モデルルームや内見のお部屋にお使いいただけない作品があります。</b>お選びした一覧には、お使いいただける作品だけをお載せします。</span></li>
-      <li><span>ご購入です</span><span>レンタルではありません。モデルルームが役目を終えたあとも作品は御社のものです。他のお部屋へ移していただけます。</span></li>
-      <li><span>配送</span><span>各作家が手配し、費用はお買い上げの方のご負担です。<b>作家が複数になれば、配送のお見積りと到着日も作家の数だけ分かれます。</b>お届け先をいただければ、3営業日以内に全作家分をまとめてお伝えします。立ち会いは御社にお願いします。</span></li>
-      <li><span>お支払い</span><span>作品代金は請求書払い、月末締めに対応します。適格請求書（インボイス）を発行します。配送費は作家ごとの別のご請求です。</span></li>
-    </ul>
-
-    <div class="doors">
-      <a class="door" href="works.html">作品を見る</a>
-      <a class="door ghost" href="artists.html">作家一覧</a>
-    </div>
-  </section>
-
-  <!-- ───────── artists ───────── -->
-  <section class="block" id="artist">
-    <span class="en">For artists</span>
-    <h2>作家の方へ</h2>
-    <p class="promise">作品は切り取りません。実際の大きさのまま掲載します。</p>
-    <p class="lead" style="margin-top:18px">掲載の条件、手数料、お申込みは専用のページにまとめています。</p>
-    <div class="doors"><a class="door" href="join.html">掲載について見る・申し込む</a></div>
-  </section>
-
-  <section class="contact" id="contact">
-    <span class="en">Enquire</span><b>お問い合わせ</b>
-    <span class="sel">hello@baraka.art</span>
-    <span class="en" style="margin-top:7px">神奈川県 ／ 湘南・東京・関東</span>
-    <span class="tax">表示価格はすべて税込です。適格請求書（インボイス）を発行できます。<br>
-    会社概要と登録番号は正式開業時に掲載します。</span>
-  </section>
-
-  <div class="note"><b>プロトタイプ</b>／Prototype. 価格・条件はすべてサンプルです。<br>
-    Sample figures. Terms are not final.</div>
+  <div class="doors">
+    <a class="door" href="works.html">作品を見る</a>
+    <a class="door ghost" href="enquiry.html">お問い合わせ</a>
+  </div>
+  <p class="fine"><a href="faq.html">よくある質問</a></p>
 
   <footer>
     <span>BARAKA</span>
-    <a href="index.html">ホーム</a>
-    <a href="works.html">すべての作品</a>
-    <a href="artists.html">作家一覧</a>
+    <a href="works.html">作品</a>
     <a href="join.html">作家の方へ</a>
-    <a href="enquiry.html">お問い合わせ</a>
-    <a href="about.html">バラカについて</a>
+    <a href="faq.html">よくある質問</a>
     <a href="donate.html">寄付</a>
+    <a href="about.html">バラカについて</a>
+    <a href="enquiry.html">お問い合わせ</a>
     <span class="social"><span class="en">フォローする</span><a href="https://www.instagram.com/bara_ka1031/" target="_blank" rel="noopener me" aria-label="Instagram（別のタブで開きます）" title="Instagram"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.threads.com/@bara_ka1031" target="_blank" rel="noopener me" aria-label="Threads（別のタブで開きます）" title="Threads"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.59 12c.026 3.086.717 5.496 2.056 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221Z"/></svg></a></span>
   </footer>
 </div>
+
+<script src="nav.js"></script>
 </body>
 </html>

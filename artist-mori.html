@@ -11,203 +11,48 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Shippori+Mincho:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="style.css">
-<style>
-.head{padding-block:48px 0}
-.head h1{margin-top:10px}
-.head .ro{font-family:var(--mono); font-size:12px; letter-spacing:.2em;
-  text-transform:uppercase; color:var(--mute); margin-top:14px}
-.head .place{font-size:12.5px; color:var(--mute); margin-top:4px}
-.lead-work{display:flex; gap:clamp(22px,4vw,54px); align-items:flex-end;
-  flex-wrap:wrap; margin-top:44px}
-.lead-work .art{view-transition-name:hero-work}
-.lead-work .meta{flex:1 1 230px; min-width:0; padding-bottom:4px}
-.lead-work .ttl{font-family:var(--min); font-size:clamp(18px,2.2vw,22px)}
-.lead-work .d{font-family:var(--mono); font-size:11.5px; color:var(--mute); margin-top:8px}
-.lead-work .p{font-family:var(--mono); font-size:15px; margin-top:3px}
-.lead-work .pick{font-size:12.5px; color:var(--mute); margin-top:12px; line-height:1.8; max-width:20em}
-.sect{padding-block:clamp(32px,5vh,56px)}
-.sect > .en{margin-bottom:10px}
-.words{font-family:var(--min); font-size:clamp(15.5px,1.9vw,18px); line-height:2.15;
-  max-width:26em; margin-top:18px}
-.words p{margin:0 0 1.4em}
-.steps{display:grid; grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); gap:22px; margin-top:22px}
-.plab{display:block; font-size:12.5px; font-weight:500; color:var(--ink);
-  border-top:1px solid var(--hair); padding-top:9px}
-.steps p{margin:9px 0 0; font-size:12.5px; line-height:1.85; color:var(--mute)}
-.strip{display:flex; align-items:flex-end; gap:clamp(18px,3.5vw,48px); overflow-x:auto;
-  scroll-snap-type:x proximity; overscroll-behavior-x:contain;
-  border-bottom:1px solid var(--rule); padding:30px 2px 0; margin-top:22px}
-.strip figure{flex:0 0 auto; scroll-snap-align:center; margin:0; position:relative;
-  width:calc(var(--w) * var(--mmpx) * 1px)}
-.strip .art{width:100%; height:calc(var(--h) * var(--mmpx) * 1px)}
-.strip figcaption{font-family:var(--mono); font-size:9.5px; color:var(--mute);
-  margin:7px 0 0; white-space:nowrap; line-height:1.6}
-.strip .jt{font-family:var(--jp); font-size:12.5px; color:var(--ink); display:block}
-.cv{margin-top:18px; max-width:34em}
-.cv div{display:flex; gap:18px; border-bottom:1px solid var(--hair); padding:9px 0; font-size:12.5px}
-.cv .y{font-family:var(--mono); font-size:11.5px; color:var(--mute); flex:0 0 70px}
-.ask{border-left:2px solid var(--ink); padding-left:16px; margin-top:24px; max-width:28em}
-.ask b{display:block; font-weight:500; margin-bottom:4px}
-.ask span{font-size:12.5px; color:var(--mute); line-height:1.85}
-.hold{border:1px solid var(--rule); padding:16px 18px; margin-top:24px; max-width:30em}
-.hold b{display:block; font-weight:500; font-size:15px; margin:4px 0 7px}
-.hold p{margin:0; font-size:12.5px; line-height:1.9; color:var(--mute)}
-#strip a{text-decoration:none; color:inherit; display:block}
-#strip a:hover .art{outline:1.5px solid var(--ink); outline-offset:4px}
-</style>
 </head>
-<body>
+<body class="artist">
 <div class="protobar">これは<b>プロトタイプ</b>です。作家名・作品名・価格はすべて架空のサンプルです。画像はパブリックドメインの美術館所蔵作品を仮に使用しています。<span class="pe">This is a prototype. Artists, titles and prices are fictional samples.</span></div>
-
 <div class="wrap">
   <nav class="bar" aria-label="サイト内のページ">
     <a class="mark" href="index.html">BARAKA<small>バラカ</small></a>
-    <a href="room.html">Gallery</a>
-    <a href="works.html">すべての作品</a>
-    <a href="artists.html" aria-current="page">作家一覧</a>
-    <a href="trade.html">法人・設計の方へ</a>
-    <a href="donate.html">寄付</a>
-    <a href="about.html">バラカについて</a>
-    <a href="enquiry.html"><b>お問い合わせ</b></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="links">メニュー</button>
+    <div class="links" id="links">
+      <a href="works.html">作品</a>
+      <a href="donate.html">寄付</a>
+      <a href="about.html">バラカについて</a>
+      <a href="enquiry.html">お問い合わせ</a>
+    </div>
   </nav>
-  <a class="back" href="artists.html" style="display:inline-block;margin-top:22px;font-size:12.5px;color:var(--mute);text-decoration:none;border-bottom:1px solid var(--rule)">← 作家一覧にもどる</a>
-
-  <header class="head">
-    <span class="en now">今月の作家 ／ This month's artist ・ 2026.10</span>
-    <h1 class="nameplate">森　柊</h1>
-    <div class="ro">Mori Shū</div>
-    <div class="place">1991年生まれ ／ 神奈川県藤沢市</div>
+  <a class="back" href="works.html">← 作品にもどる</a>
+  <header class="top">
+    <span class="en now">今月の作家 ／ This month</span>
+    <h1>森　柊</h1>
+    <p class="ro">Mori Shū ／ 藤沢</p>
   </header>
+  <p class="words">描き終えた絵は、置かれた部屋の光によってもう一度仕上がる、と思っています。</p>
 
-  <section class="lead-work">
-    <div class="art" style="--w:2148;--h:1312">
-      <img src="img/w5.jpg" width="2148" height="1312" alt="朝の輪郭（森　柊）" fetchpriority="high" decoding="async">
-    </div>
-    <div class="meta">
-      <span class="ttl">朝の輪郭</span>
-      <span class="d">H1,312 × W2,148 mm ／ 油彩・キャンバス ／ 9.0 kg</span>
-      <span class="p">¥320,000</span>
-      <span class="pick">この1点は、作家本人に選んでもらいました。<br>
-        <span class="en" style="margin-top:4px">Chosen by the artist, not by us.</span></span>
-    </div>
-  </section>
-
-  <!-- ── the artist's own words ── -->
-  <section class="sect">
-    <span class="en">In the artist's own words</span>
-    <h2>制作の言葉</h2>
-    <div class="words">
-      <p>海の近くに住んでいると、同じ壁でも朝と夕方では別の色に見えます。わたしはその「見え方が変わる時間」を絵具の層として重ねていきます。</p>
-      <p>下の層はほとんど見えません。それでも、上から塗った色の出かたが変わります。だから、見えなくなるものを何度も描きます。</p>
-      <p>描き終えた絵は、置かれた部屋の光によってもう一度仕上がる、と思っています。だから、どこに掛かるのかをいつも考えながら描いています。できれば、朝のひかりが入る壁に。</p>
-    </div>
-  </section>
-
-  <!-- ── process ── -->
-  <section class="sect">
-    <span class="en">How the work is made</span>
-    <h2>制作について</h2>
-    <div class="steps">
-      <div>
-        <span class="plab">工房</span>
-        <p>藤沢の自宅兼工房。南向きの窓から入る光のもとで描いています。</p>
-      </div>
-      <div>
-        <span class="plab">手元</span>
-        <p>絵具は自分で練ります。顔料と油の配合は季節で変えています。</p>
-      </div>
-      <div>
-        <span class="plab">表面</span>
-        <p>表面の厚みは最大で3mmほど。実物では光の当たり方で見え方が変わります。</p>
-      </div>
-    </div>
-    
-  </section>
-
-  <!-- ── full body of work, true scale ── -->
-  <section class="sect">
-    <span class="en">The full body of work, at true relative size</span>
-    <h2>これまでの作品</h2>
-    <p class="plain" style="margin-top:12px">大きさの比率はすべて実物どおりです。横にスクロールできます。</p>
-    <div class="strip" id="strip"></div>
-    <p class="en" style="margin-top:8px">← scroll →</p>
-  </section>
-
-  <!-- ── chronology ── -->
-  <section class="sect">
-    <span class="en">Chronology</span>
-    <h2>来歴</h2>
-    <div class="cv">
-      <div><span class="y">1991</span><span>神奈川県藤沢市生まれ</span></div>
-      <div><span class="y">2014</span><span>多摩美術大学 絵画学科 油画専攻 卒業</span></div>
-      <div><span class="y">2016</span><span>初個展「みえなくなるもの」（横浜）</span></div>
-      <div><span class="y">2019</span><span>グループ展「海沿いの絵画」（藤沢）</span></div>
-      <div><span class="y">2022</span><span>個展「朝の壁」（東京・代官山）</span></div>
-      <div><span class="y">2024</span><span>藤沢市内に工房を移転</span></div>
-      <div><span class="y">2026</span><span>バラカ 取扱い開始</span></div>
-    </div>
-  </section>
-
-  <!-- ── the artist's own conditions ── -->
-  <section class="sect">
-    <span class="en">A request from the artist</span>
-    <h2>作家からのお願い</h2>
-    <div class="ask">
-      <b>クライアント資料では作品をトリミングしないでください。</b>
-      <span>全体が入るかたちで掲載いただけると助かります。掲載時には作品名と制作年も添えてください。</span>
-    </div>
-    <p class="plain" style="margin-top:20px;font-size:15px">作家は掲載条件を自分で決められます。わたしたちはそれをそのまま載せます。<br>
-      <span class="en" style="margin-top:5px">Artists set their own conditions. We publish them as written.</span></p>
-  </section>
-
-  <!-- ── hold + enquiry ── -->
-  <section class="sect">
-    <span class="en">Enquire</span>
-    <h2>この作家の作品について</h2>
-    <div class="hold">
-      <span class="en">2-week hold</span>
-      <b>2週間、お取り置きできます。</b>
-      <p>一点ものですので、その間は他所で販売しないよう、作家にお願いします。作品番号をお知らせください。</p>
-    </div>
-    <div class="contact" id="contact">
-      <span class="en">Contact</span><b>お問い合わせ</b>
-      <span class="sel">hello@baraka.art</span>
-      <span class="tax">表示価格はすべて税込です。適格請求書（インボイス）を発行できます。配送は作家が手配します（費用はお買い上げの方のご負担）。取り付けは承っておりません。</span>
-    </div>
-    <div class="doors">
-      <a class="door" href="room.html#mori">Gallery</a>
-      <a class="door ghost" href="works.html">すべての作品を見る</a>
-      <a class="door ghost" href="trade.html#designer">設計・デザインの方へ</a>
-    </div>
-  </section>
-
-  <div class="note"><b>プロトタイプ</b>／Prototype. 作家・作品名・価格・来歴はすべてサンプルです。<b>画像はパブリックドメインの美術館所蔵作品</b>を仮に使用しています（寸法は実物の寸法です）。<br>
-    Sample data. Images are public-domain museum works used as placeholders, shown at their real dimensions.</div>
+  <div class="tiles" id="works"></div>
+  <div class="doors"><a class="door" href="enquiry.html">この作家の作品について問い合わせる</a></div>
 
   <footer>
     <span>BARAKA</span>
-    <a href="index.html">ホーム</a>
-    <a href="works.html">すべての作品</a>
-    <a href="artists.html">作家一覧</a>
-    <a href="trade.html">設計・不動産の方へ</a>
+    <a href="works.html">作品</a>
+    <a href="trade.html">法人・設計の方へ</a>
     <a href="join.html">作家の方へ</a>
-    <a href="enquiry.html">お問い合わせ</a>
-    <a href="about.html">バラカについて</a>
+    <a href="faq.html">よくある質問</a>
     <a href="donate.html">寄付</a>
+    <a href="about.html">バラカについて</a>
+    <a href="enquiry.html">お問い合わせ</a>
     <span class="social"><span class="en">フォローする</span><a href="https://www.instagram.com/bara_ka1031/" target="_blank" rel="noopener me" aria-label="Instagram（別のタブで開きます）" title="Instagram"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.threads.com/@bara_ka1031" target="_blank" rel="noopener me" aria-label="Threads（別のタブで開きます）" title="Threads"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.59 12c.026 3.086.717 5.496 2.056 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221Z"/></svg></a></span>
   </footer>
 </div>
 
 <script src="works.js"></script>
 <script>
-document.getElementById("strip").innerHTML = WORKS.filter(k=>k.ap==="artist-mori.html").sort((a,b)=>b.h-a.h).map(k=>
-  '<figure style="--w:'+k.w+';--h:'+k.h+'">'+
-    '<a href="'+page(k)+'">'+
-    '<div class="art"><img src="'+k.f+'" width="'+k.w+'" height="'+k.h+'" alt="'+k.t+'" loading="lazy" decoding="async">'+
-    (k.sold?'<span class="sold">完売</span>':'')+'</div>'+
-    '<figcaption><span class="jt">'+k.t+'</span>H'+mm(k.h)+' × W'+mm(k.w)+' mm</figcaption>'+
-    '</a>'+
-  '</figure>').join("");
+document.getElementById("works").append(...WORKS.filter(k=>k.ap==="artist-mori.html").map(tile));
 </script>
+<script src="nav.js"></script>
 </body>
 </html>

@@ -153,7 +153,7 @@ for f, s in SRC.items():
     for m in re.finditer(r"(?<!\d)(\d{2})%", b):
         pcts.setdefault(m.group(1), set()).add(f)
 money = {p: sorted(v) for p, v in pcts.items()}
-expected = {"15", "20", "25", "68", "85", "50"}
+expected = {"15", "20"}
 for p, where in money.items():
     if p not in expected:
         warn("money", f"{p}% appears in {', '.join(where)} - not one of the agreed figures")
@@ -276,15 +276,10 @@ for f, s in SRC.items():
 # 12 ── the nav is copied into every page: all copies must match the expected one
 NAV = [("works.html", "作品"), ("donate.html", "寄付"),
        ("about.html", "バラカについて"), ("enquiry.html", "お問い合わせ")]
-# redesign A moves the header from seven links to four, one page at a time. The old
-# list is accepted until every page has moved; delete NAV_OLD when the last one has.
-NAV_OLD = [("room.html", "Gallery"), ("works.html", "すべての作品"), ("artists.html", "作家一覧"),
-           ("trade.html", "法人・設計の方へ"), ("donate.html", "寄付"),
-           ("about.html", "バラカについて"), ("enquiry.html", "お問い合わせ")]
 for f, s in SRC.items():
     bar = re.search(r'<nav class="bar"[^>]*>(.*?)</nav>', s, flags=re.S)
     got = re.findall(r'<a href="([^"]+)"[^>]*>(?:<b>)?([^<]+)', bar.group(1)) if bar else []
-    if got not in (NAV, NAV_OLD):
+    if got != NAV:
         fail("nav", f"{f}: nav differs from the other pages: {[t for _, t in got]}")
 
 # 12b ── the follow links are copied into every footer: one account, spelled one way,
@@ -321,26 +316,33 @@ for f, s in SRC.items():
         if w in body_of(s):
             fail("promise", f"{f}: promises {w}")
 
-# 13b ── every audience on the trade page gets the same boundary: what Baraka does,
-#        what it does not, and who pays the carrier
-for w in ("お買い上げの方のご負担", "3営業日以内に作家の配送見積り",
-          # artists may refuse model-room and viewing use, so the page cannot offer every work
-          "モデルルームや内見のお部屋にお使いいただけない作品があります",
-          "レンタルではありません",
-          "受け取りから3日以内", "納品が確認できるまでバラカがお預かり"):
-    if w not in SRC["trade.html"]:
-        fail("promise", f"trade.html: doesn't say: {w}")
-if SRC["trade.html"].count("梱包・配送・取り付けは行いません") < 2:
-    fail("promise", "trade.html: designers and real-estate firms must each be told"
-                    " that Baraka does not pack, ship or hang")
+# 13b ── only settled rules are stated. The owners confirmed eight (2026-11-28):
+#        20% wholesale, the artist ships and the buyer pays, no installing, damage
+#        before delivery is the artist's, a monthly fee, 15% on a sale, artists keep
+#        copyright, past works stay while the artist keeps them for sale.
+#        Everything below was written by an assistant and read as house policy for
+#        weeks, or is still an open question. None of it may be stated on any page.
+UNSETTLED = ("お取り置き", "インボイス", "適格請求書", "返品", "営業日", "25%", "翌月末", "税込",
+             "10:00", "モデルルーム", "レンタル")
+for f, s in SRC.items():
+    for w in UNSETTLED:
+        if w in body_of(s):
+            fail("promise", f"{f}: states something not yet decided: {w}")
 
-# 14 ── artists must see what a sale asks of them before they apply
-# a refund is only costless while the money is still held, and only safe while the
-# window is short: both halves must be on the page, and the artist must know
-for w in ("梱包と配送は作家", "壁への取り付けは含みません", "他所で販売しない", "納品確認の翌月末",
-          "その作品のお支払いはありません"):
-    if w not in SRC["join.html"]:
-        fail("promise", f"join.html: doesn't tell artists: {w}")
+# 14 ── each settled rule is said where its audience will read it
+SETTLED = {
+    "trade.html": ("20%引き", "送料はお買い上げの方のご負担", "取り付けは行っていません",
+                   "お届けまでの破損は、作家の責任"),
+    "join.html":  ("月額1,000〜1,800円", "15%", "著作権は作家のもの", "梱包と配送は作家が手配",
+                   "お届けまでの破損は、作家の責任", "販売を続ける作品はそのまま掲載"),
+    "faq.html":   ("20%引き", "送料はお買い上げの方のご負担", "取り付けは行っていません",
+                   "お届けまでの破損は、作家の責任", "月額1,000〜1,800円", "15%", "作家のものです",
+                   "販売を続けている作品"),
+}
+for f, words in SETTLED.items():
+    for w in words:
+        if w not in SRC[f]:
+            fail("promise", f"{f}: doesn't say: {w}")
 
 # ── report
 print("=" * 62)

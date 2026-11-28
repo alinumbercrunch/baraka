@@ -11,188 +11,51 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Shippori+Mincho:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="style.css">
-<style>
-.head{padding-block:34px 0}
-.head h1{margin-top:6px}
-.promise{font-family:var(--min); font-size:clamp(18px,2.4vw,23px); line-height:1.85;
-  border-left:2px solid var(--ink); padding-left:20px; margin:26px 0 0; max-width:21em}
-.head p.sub{margin:18px 0 0; font-size:15px; color:var(--mute); line-height:1.95; max-width:32em}
-.terms{border-top:1px solid var(--ink); margin-top:34px; padding-top:4px; max-width:36em}
-.terms div{display:flex; gap:16px; border-bottom:1px solid var(--hair); padding:13px 0; font-size:15px; line-height:1.85}
-.terms .k{flex:0 0 96px; font-size:12.5px; color:var(--mute); padding-top:3px}
-.terms b{font-weight:500}
-.steps{display:grid; grid-template-columns:repeat(auto-fit,minmax(205px,1fr)); gap:18px;
-  background:var(--sheet); padding-inline:clamp(14px,2.5vw,22px);
-  border-radius:1px;
-  margin-top:38px; padding-block:22px}
-.steps .n{font-family:var(--mono); font-size:11px; letter-spacing:.14em; color:var(--dim)}
-.steps h2{margin-top:5px}
-.steps p{margin:5px 0 0; font-size:15px; color:var(--mute); line-height:1.85}
-form{margin-top:32px; max-width:36em}
-fieldset{border:0; padding:0; margin:0 0 24px}
-legend{font-size:12px; color:var(--mute); font-family:var(--mono); letter-spacing:.1em;
-  text-transform:uppercase; padding:0 0 10px}
-.f{margin-bottom:16px}
-.f label{display:block; font-size:12.5px; margin-bottom:5px}
-.f .opt{color:var(--mute); font-size:12.5px; margin-left:6px}
-.f input[type="text"],.f input[type="email"],.f input[type="url"],.f textarea,.f select{
-  width:100%; font-family:var(--jp); font-size:15px; padding:10px 12px;
-  background:var(--sheet); color:var(--ink); border:1px solid var(--rule); border-radius:0}
-.f textarea{min-height:110px; line-height:1.8; resize:vertical}
-.f input:focus-visible,.f textarea:focus-visible,.f select:focus-visible{
-  outline:3px solid var(--dim); border-color:var(--dim)}
-.f .hint{font-size:12.5px; color:var(--mute); margin-top:5px; line-height:1.7}
-.send{font-size:15px; padding:14px 30px; background:var(--ink); color:var(--sheet);
-  border:1px solid var(--ink); cursor:pointer}
-.send:hover{background:transparent; color:var(--ink)}
-.out{border:1px solid var(--rule); padding:18px 20px; margin-top:24px}
-.out b{display:block; font-weight:500; font-size:15.5px; margin-bottom:8px}
-.out textarea{width:100%; min-height:230px; font-family:var(--mono); font-size:12px;
-  line-height:1.75; padding:12px; background:var(--sheet); color:var(--ink); border:1px solid var(--rule)}
-.out .how{font-size:12.5px; line-height:1.95; margin:12px 0 0}
-.out .big{font-family:var(--mono); font-size:16px; -webkit-user-select:all; user-select:all}
-.ok{font-size:12.5px; color:var(--dim); margin-top:8px; min-height:1.4em}
-</style>
 </head>
 <body>
-<div class="protobar">これは<b>プロトタイプ</b>です。条件・連絡先はすべて仮のものです。<span class="pe">Prototype. Terms and contact details are not final.</span></div>
+<div class="protobar">これは<b>プロトタイプ</b>です。作家名・作品名・価格はすべて架空のサンプルです。画像はパブリックドメインの美術館所蔵作品を仮に使用しています。<span class="pe">This is a prototype. Artists, titles and prices are fictional samples.</span></div>
 <div class="wrap">
   <nav class="bar" aria-label="サイト内のページ">
     <a class="mark" href="index.html">BARAKA<small>バラカ</small></a>
-    <a href="room.html">Gallery</a>
-    <a href="works.html">すべての作品</a>
-    <a href="artists.html">作家一覧</a>
-    <a href="trade.html">法人・設計の方へ</a>
-    <a href="donate.html">寄付</a>
-    <a href="about.html">バラカについて</a>
-    <a href="enquiry.html"><b>お問い合わせ</b></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="links">メニュー</button>
+    <div class="links" id="links">
+      <a href="works.html">作品</a>
+      <a href="donate.html">寄付</a>
+      <a href="about.html">バラカについて</a>
+      <a href="enquiry.html">お問い合わせ</a>
+    </div>
   </nav>
 
-  <header class="head">
+  <header class="top">
     <span class="en">For artists</span>
     <h1>作家の方へ</h1>
-    <p class="promise">作品は切り取りません。実際の大きさのまま掲載します。</p>
-    <p class="sub">1点だけ大きく見せたり、全部を同じ大きさに揃えたりはしません。小さな作品は、小さいまま掲載します。それが正しい情報だからです。<br>
-      毎月ひとり作家を紹介していますが、紹介の月が終わったあとも、作品はそのまま販売を続けます。</p>
+    <p>バラカは、もっと知られていい作家と、部屋をつくる人をつなぎます。</p>
   </header>
 
-  <section class="terms">
-    <span class="en" style="padding-top:14px">Terms</span>
-    <div><span class="k">申込み</span><span><b>無料です。</b>この下のフォームからお送りください。</span></div>
-    <div><span class="k">掲載後</span><span>月額1,000〜1,800円。売上から引くのではなく、掲載の維持費として別にいただきます。<br><b>紹介の月から</b>お支払いが始まります。お申込みから紹介月までの待ち時間はいただきません。掲載作品が0点になったときも、いただきません。</span></div>
-    <div><span class="k">販売時</span><span>バラカの手数料は、<b>バラカが受け取った金額の15%</b>です。それだけです。<br><b>定価18万円の作品の場合：</b><br>・設計事務所が卸価格（14.4万円）でお求めの場合 → バラカ 2.16万円、<b>作家 12.24万円（定価の68%）</b><br>・バラカから直接お求めの場合（18万円）→ バラカ 2.7万円、<b>作家 15.3万円（定価の85%）</b><br>・ギャラリー（取り分50%）の場合 → 作家 9万円<br>定価は作家ご自身が決められます。値引き販売はしません。</span></div>
-    <div><span class="k">お支払い</span><span>代金はバラカがお預かりし、納品確認の翌月末にお振り込みします。</span></div>
-    <div><span class="k">配送</span><span><b>梱包と配送は作家ご自身で手配していただきます。</b>費用はお買い上げの方へ別途ご請求ください。お届けまでの破損は作家の責任です。到着時に破損していた場合、お預かりしている代金はお客様にお返しし、<b>その作品のお支払いはありません。</b>大きな作品には配送保険をおすすめします。<br><b>壁への取り付けは含みません。</b>お客様の施工会社が行います。ご希望があれば作家が応じることもできますが、バラカは関与しません。</span></div>
-    <div><span class="k">お取り置き</span><span>ご依頼があった作品は、2週間、他所で販売しないようお願いします。</span></div>
-    <div><span class="k">掲載条件</span><span>作家ご自身で条件を決められます。「クライアント資料でトリミングしないでください」など、そのまま掲載します。</span></div>
-    <div><span class="k">必要なもの</span><span>作品写真、正確な寸法（mm）、技法、重量、ご希望価格。写真の撮り方はご相談ください。</span></div>
-    <div><span class="k">著作権</span><span><b>著作権は作家のものです。</b>バラカに移りません。掲載・販売・ご提案資料への使用のためにお預かりするだけです。</span></div>
-    <div><span class="k">使い方の制限</span><span>「モデルルームや内見用のお部屋には使わないでください」など、<b>用途をお断りいただけます。</b>お断りの用途には、ご相談もお持ちしません。ここは<b>必ず</b>お守りします。</span></div>
-    <div><span class="k">やめるとき</span><span>いつでも掲載を取り下げられます。違約金はありません。<br>その月のうちに掲載を削除し、<b>お預けいただいた写真と高解像度データは消去します。</b>すでにお渡しした設計事務所にも、使用の中止をお願いしご報告します。</span></div>
-  </section>
+  <ul class="points">
+    <li>掲載中は、月額1,000〜1,800円の掲載料をいただきます。</li>
+    <li>作品が売れたとき、バラカの手数料は<span class="now">15%</span>です。</li>
+    <li>著作権は作家のものです。バラカには移りません。</li>
+    <li>梱包と配送は作家が手配します。送料はお買い上げの方のご負担です。</li>
+    <li>お届けまでの破損は、作家の責任です。</li>
+    <li>紹介の月が終わっても、販売を続ける作品はそのまま掲載します。</li>
+  </ul>
 
-  <section class="steps">
-    <div><span class="n">01</span><h2>フォームをお送りください</h2><p>作品が見られるリンク（InstagramやWebサイト）だけで結構です。</p></div>
-    <div><span class="n">02</span><h2>2週間以内にご返信します</h2><p>作品を拝見したうえで、率直にお返事します。</p></div>
-    <div><span class="n">03</span><h2>掲載の準備</h2><p>寸法と写真をそろえます。紹介月は相談のうえ決めます。</p></div>
-  </section>
-
-  <form id="form" novalidate>
-    <fieldset>
-      <legend>作品について</legend>
-      <div class="f">
-        <label for="link">作品が見られるリンク</label>
-        <input type="url" id="link" name="link" placeholder="https://www.instagram.com/..." inputmode="url">
-        <p class="hint">Instagram、ウェブサイト、オンラインの展示記録など。1つで結構です。</p>
-      </div>
-      <div class="f">
-        <label for="med">技法・素材<span class="opt">（任意）</span></label>
-        <input type="text" id="med" name="med" placeholder="油彩・キャンバス ／ 岩絵具・和紙 など">
-      </div>
-      <div class="f">
-        <label for="size">よく描かれるおおよその大きさ<span class="opt">（任意）</span></label>
-        <input type="text" id="size" name="size" placeholder="H600〜1600mm くらい">
-      </div>
-      <div class="f">
-        <label for="price">ご希望の価格帯<span class="opt">（任意）</span></label>
-        <input type="text" id="price" name="price" placeholder="5万円〜30万円">
-      </div>
-      <div class="f">
-        <label for="words">制作について<span class="opt">（任意）</span></label>
-        <textarea id="words" name="words" placeholder="どんなことを考えて描いているか。短くて結構です。掲載する場合はご自身の言葉のまま載せます。"></textarea>
-      </div>
-      <div class="f">
-        <label for="cond">掲載の条件<span class="opt">（任意）</span></label>
-        <input type="text" id="cond" name="cond" placeholder="例：クライアント資料でトリミングしないでください">
-      </div>
-    </fieldset>
-
-    <fieldset>
-      <legend>ご連絡先</legend>
-      <div class="f"><label for="name">お名前・作家名</label><input type="text" id="name" name="name" autocomplete="name"></div>
-      <div class="f"><label for="email">メールアドレス</label><input type="email" id="email" name="email" autocomplete="email" inputmode="email"></div>
-      <div class="f"><label for="place">活動されている場所<span class="opt">（任意）</span></label><input type="text" id="place" name="place" placeholder="神奈川県藤沢市"></div>
-    </fieldset>
-
-    <button type="submit" class="send">内容をまとめる</button>
-    <p class="ok" id="ok"></p>
-  </form>
-
-  <section class="out" id="out" hidden>
-    <b>この内容をお送りください</b>
-    <textarea id="body" readonly aria-label="お申込み内容"></textarea>
-    <p class="how">下のボタンでコピーして、メールでお送りください。</p>
-    <div class="doors" style="margin-top:12px"><button type="button" class="door" id="copy">内容をコピー</button></div>
-    <p class="ok" id="ok2"></p>
-    <p class="how" style="margin-top:14px"><span class="big">hello@baraka.art</span><br>
-      <span class="en" style="margin-top:6px">平日 10:00–18:00</span></p>
-  </section>
-
-  <div class="note"><b>プロトタイプ</b>／Prototype. 現在このフォームは送信されません。内容をまとめてコピーする機能のみ動作します。</div>
+  <div class="doors"><a class="door" href="enquiry.html">掲載について問い合わせる</a></div>
+  <p class="fine"><a href="faq.html">よくある質問</a></p>
 
   <footer>
     <span>BARAKA</span>
-    <a href="index.html">ホーム</a>
-    <a href="works.html">すべての作品</a>
-    <a href="artists.html">作家一覧</a>
-    <a href="trade.html">設計・不動産の方へ</a>
-    <a href="enquiry.html">お問い合わせ</a>
-    <a href="about.html">バラカについて</a>
+    <a href="works.html">作品</a>
+    <a href="trade.html">法人・設計の方へ</a>
+    <a href="faq.html">よくある質問</a>
     <a href="donate.html">寄付</a>
+    <a href="about.html">バラカについて</a>
+    <a href="enquiry.html">お問い合わせ</a>
     <span class="social"><span class="en">フォローする</span><a href="https://www.instagram.com/bara_ka1031/" target="_blank" rel="noopener me" aria-label="Instagram（別のタブで開きます）" title="Instagram"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.threads.com/@bara_ka1031" target="_blank" rel="noopener me" aria-label="Threads（別のタブで開きます）" title="Threads"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.59 12c.026 3.086.717 5.496 2.056 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221Z"/></svg></a></span>
   </footer>
 </div>
 
-<script>
-const v=id=>(document.getElementById(id).value||"").trim();
-document.getElementById("form").addEventListener("submit",e=>{
-  e.preventDefault();
-  const ok=document.getElementById("ok");
-  if(!v("name")||!v("email")){
-    ok.textContent="お名前とメールアドレスをご記入ください。"; ok.style.color="var(--shu)";
-    document.getElementById(v("name")?"email":"name").focus(); return;
-  }
-  ok.textContent="";
-  const L=["BARAKA 掲載のお申込み",""];
-  const add=(k,val)=>{ if(val) L.push("  "+k+"："+val); };
-  L.push("【作品について】");
-  add("リンク", v("link")); add("技法・素材", v("med")); add("大きさ", v("size")); add("価格帯", v("price"));
-  if(v("words")) L.push("", "【制作について】", v("words"));
-  if(v("cond"))  L.push("", "【掲載の条件】", "  "+v("cond"));
-  L.push("", "【ご連絡先】");
-  add("お名前", v("name")); add("メール", v("email")); add("活動地", v("place"));
-  document.getElementById("body").value=L.join("\n");
-  const out=document.getElementById("out"); out.hidden=false;
-  out.scrollIntoView({behavior:"smooth",block:"start"});
-});
-document.getElementById("copy").addEventListener("click",()=>{
-  const ta=document.getElementById("body"), ok2=document.getElementById("ok2");
-  const done=s=>{ ok2.textContent=s; };
-  try{ navigator.clipboard.writeText(ta.value)
-        .then(()=>done("コピーしました。メールに貼り付けてお送りください。"))
-        .catch(()=>{ ta.select(); done("上の文章を選択してコピーしてください。"); });
-  }catch(err){ ta.select(); done("上の文章を選択してコピーしてください。"); }
-});
-</script>
+<script src="nav.js"></script>
 </body>
 </html>

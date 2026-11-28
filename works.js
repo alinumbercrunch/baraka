@@ -41,7 +41,7 @@ function togglePick(picks,k){
 /* one work in a list: the picture, then title and price, then the artist.
    Built with textContent so nothing in the data can become markup. */
 function tile(k){
-  const a=document.createElement("a"); a.className="tile"; a.href=page(k);
+  const a=document.createElement("a"); a.className=k.sold?"tile gone":"tile"; a.href=page(k);
   const shot=document.createElement("div"); shot.className="shot";
   const img=document.createElement("img");
   img.src=k.f; img.width=k.w; img.height=k.h; img.alt=k.t; img.loading="lazy"; img.decoding="async";

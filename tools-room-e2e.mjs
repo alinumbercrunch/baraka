@@ -335,11 +335,6 @@ const checks = {
       document.body.appendChild(probe); const want=getComputedStyle(probe).color; probe.remove();
       return [...document.querySelectorAll(${JSON.stringify(sel)})].map(e=>getComputedStyle(e).color===want)})()`);
 
-    await cdp("Page.navigate", { url: home.replace("index", "artists") });
-    assert.ok(await until(`document.readyState==="complete"&&document.querySelectorAll(".arow .who>.en").length===4`));
-    assert.deepEqual(await shu(".arow .who>.en"), [true, false, false, false],
-      "artists: only this month's row is marked current");
-
     for (const [page, want] of [["artist-mori", true], ["artist-nakamura", false]]) {
       await cdp("Page.navigate", { url: home.replace("index", page) });
       assert.ok(await until(`document.readyState==="complete"&&!!document.querySelector(".en")`));
@@ -352,7 +347,7 @@ const checks = {
   // everything else being some grey; and 朱 never appears inside the frame of a work.
   // 完売 broke both at once — it was set in 朱, on a badge sitting on the painting.
   "the only colours on any page are 朱 and the step number, and never on a work": async () => {
-    for (const page of ["works", "artists", "artist-ishii", "artist-mori", "enquiry", "trade", "bk021", "donate"]) {
+    for (const page of ["works", "artist-ishii", "artist-mori", "enquiry", "trade", "join", "faq", "about", "bk021", "bk014", "donate"]) {
       await cdp("Page.navigate", { url: home.replace("index", page) });
       assert.ok(await until(`document.readyState==="complete"`), page + " loaded");
       await wait(150);
@@ -389,23 +384,38 @@ const checks = {
       assert.deepEqual(bad, [], `${page}: ${(bad || []).join(" | ")}`);
     }
   },
-  // list.html is gone: the specs table and the wall tool went with it, and
-  // dimensions now live only on each work's own page. What still has to hold is
-  // that both of trade.html's audiences are given a way out to the art, and that
-  // the link is followed rather than counted — counting is why works.html#list
+  // The link is followed rather than counted — counting is why works.html#list once
   // stayed green for weeks behind a dead anchor.
-  "both trade audiences are given a way through to the works": async () => {
-    for (const section of ["designer", "realestate"]) {
+  "the trade and artist pages each lead on, and the works page shows every work": async () => {
+    await cdp("Page.navigate", { url: "about:blank" });
+    await cdp("Page.navigate", { url: home.replace("index", "trade") });
+    assert.ok(await until(`document.readyState==="complete"`));
+    const sel = `.doors a[href="works.html"]`;
+    assert.equal(await js(`document.querySelectorAll('${sel}').length`), 1, "trade offers exactly one way through to the works");
+    await js(`document.querySelector('${sel}').click()`);
+    assert.ok(await until(`location.pathname.endsWith("works.html")&&document.querySelectorAll(".tile").length===7`),
+      "the link must land on the catalogue with every work rendered");
+    assert.equal(await js(`document.querySelectorAll(".tile.gone").length`), 1, "the sold work is shown, and marked");
+    assert.ok(await js(`document.querySelector(".tile:last-child").classList.contains("gone")`), "and it comes last");
+    await cdp("Page.navigate", { url: home.replace("index", "join") });
+    assert.ok(await until(`document.readyState==="complete"`));
+    assert.equal(await js(`document.querySelectorAll('.doors a[href="enquiry.html"]').length`), 1, "artists are given one way to ask");
+  },
+  // An enquiry can arrive carrying a work number in its link. Only a real work may be
+  // shown, and nothing from the link may become markup.
+  "an enquiry link fills in a real work, and ignores anything else": async () => {
+    await cdp("Page.navigate", { url: "about:blank" });
+    await cdp("Page.navigate", { url: home.replace("index.html", "enquiry.html#bk014") });
+    assert.ok(await until(`document.readyState==="complete"&&document.getElementById("numbers").value==="BK-014"`), "the number is filled in");
+    assert.ok(await js(`document.getElementById("picked").textContent.includes("朝の輪郭")`), "and the work is named");
+    for (const bad of ["#bk999", "#<img src=x onerror=alert(1)>", "#BK-014"]) {
       await cdp("Page.navigate", { url: "about:blank" });
-      await cdp("Page.navigate", { url: home.replace("index", "trade") });
-      assert.ok(await until(`document.readyState==="complete"`));
-      const sel = `#${section} a[href="works.html"]`;
-      assert.equal(await js(`document.querySelectorAll('${sel}').length`), 1,
-        section + " must offer exactly one way through to the works");
-      await js(`document.querySelector('${sel}').click()`);
-      assert.ok(await until(`location.pathname.endsWith("works.html")&&document.querySelectorAll(".card").length===7`),
-        section + "'s link must land on the catalogue with every work rendered");
+      await cdp("Page.navigate", { url: home.replace("index.html", "enquiry.html") + bad });
+      assert.ok(await until(`document.readyState==="complete"&&!!document.getElementById("form")`));
+      assert.equal(await js(`document.getElementById("picked").children.length`), 0, bad + " must show no work");
+      assert.equal(await js(`document.querySelectorAll("#picked img, #picked script").length`), 0, bad + " must not become markup");
     }
+    assert.equal(await js(`document.querySelectorAll("#form input, #form textarea, #form select").length`), 5, "five fields");
   },
   "a phone gets one menu button, and it opens and closes the four links": async () => {
     await cdp("Emulation.setDeviceMetricsOverride", { width: 390, height: 780, deviceScaleFactor: 1, mobile: false });

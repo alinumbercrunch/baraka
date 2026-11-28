@@ -169,13 +169,13 @@ body{display:flex; flex-direction:column}
 <div class="wrap" style="width:100%">
   <nav class="bar" aria-label="サイト内のページ">
     <a class="mark" href="index.html">BARAKA<small>バラカ</small></a>
-    <a href="room.html" aria-current="page">Gallery</a>
-    <a href="works.html">すべての作品</a>
-    <a href="artists.html">作家一覧</a>
-    <a href="trade.html">法人・設計の方へ</a>
-    <a href="donate.html">寄付</a>
-    <a href="about.html">バラカについて</a>
-    <a href="enquiry.html"><b>お問い合わせ</b></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="links">メニュー</button>
+    <div class="links" id="links">
+      <a href="works.html">作品</a>
+      <a href="donate.html">寄付</a>
+      <a href="about.html">バラカについて</a>
+      <a href="enquiry.html">お問い合わせ</a>
+    </div>
   </nav>
   <header class="cap">
     <h1 id="ttl">Gallery</h1>
@@ -198,13 +198,14 @@ body{display:flex; flex-direction:column}
   <p class="sum" id="ps" hidden>完売しました</p>
   <div class="go">
     <button type="button" class="door" id="padd" aria-pressed="false">+ リストに入れる</button>
-    <a class="door" id="pe" href="enquiry.html">2週間お取り置き・問い合わせ</a>
+    <a class="door" id="pe" href="enquiry.html">この作品について問い合わせる</a>
     <a class="door ghost" id="pg" href="works.html">くわしく見る</a>
   </div>
   <div class="turn" id="pn"><button type="button" id="pprev">← 前の作品</button><button type="button" id="pnext">次の作品 →</button></div>
 </div></dialog>
 
 <script src="works.js"></script>
+<script src="nav.js"></script>
 <script src="room.js"></script>
 <script>
 const $=id=>document.getElementById(id), stage=$("stage"), rm=$("room"), panel=$("panel");

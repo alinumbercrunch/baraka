@@ -83,7 +83,7 @@ npm run lint:js    eslint — undefined and unused names in works.js / room.js
 npm run audit      tools-audit.py — the site's own rules, 20 pages
 npm run logic      tools-logic-check.mjs — 16 assertions over the data
 npm run render     tools-render-check.mjs — runs each page's inline script
-npm run e2e        tools-room-e2e.mjs — 36 browser checks (needs CHROME=...)
+npm run e2e        tools-room-e2e.mjs — 37 browser checks (needs CHROME=...)
 ```
 
 `npm run e2e` takes a few minutes. Start it in the background and report the result
@@ -114,26 +114,57 @@ deliberately and say so in the commit. Never silence it.
 
 ---
 
-## Design system — locked
+## Design system — redesign A (branch `redesign-a`)
+
+The previous design is kept at the git tag `classic`.
+
+The idea of the site is **名前より、作品を。** — the art, before the name. Art is the
+largest thing on every screen; each page has one large line and the rest is small.
 
 | | |
 |---|---|
-| h1 | `clamp(26px, 4vw, 38px)` mincho · `.nameplate` 92px for an artist's name |
-| h2 | `clamp(19px, 2.4vw, 24px)` mincho |
+| home painting | fills the first screen, title large, artist's name small |
+| page opening `.top h1` | `clamp(34px, 5.8vw, 76px)` mincho — one per page |
+| part heading `.sect h2`, `.qa h2` | `clamp(24px, 3.4vw, 38px)` mincho |
 | body | 15px · small 12.5px · eyebrow `.en` 11px |
-| hues | 朱 `--shu` = current · `--dim` blue = step numbers only |
-| lines | none between sections · `--hair` between rows · ink only above figures |
+| hue | 朱 `--shu` only. It marks what is current, and at most one key line per page |
+| lines | none between sections · `--hair` between rows |
+| header | four links: 作品 · 寄付 · バラカについて · お問い合わせ. On a phone, one メニュー button (`nav.js`) |
 
-A section is separated by space and a named heading, never a rule. A band that holds
-no work for sale may take the paper ground `--sheet`.
+朱 never sits on a painting, on a button, or on a page's large line. The blue `--dim`
+is no longer used for content; it remains only as the keyboard focus ring.
 
-Artworks are **never cropped and never resized against each other**. One shared
-millimetres-per-pixel value, `--mmpx`.
+Shared parts live in `style.css` and are written once: `.links` / `.menu` (header),
+`.tiles` / `.tile` (a work in a list, built by `tile()` in `works.js`), `.top`, `.sect`,
+`.facts`, `.points`, `.fine`, `.qa`, and the scoped blocks `.work` and `.artist`.
+
+A work in a list or on its own page is **shown whole, never trimmed**. The one
+exception is the home page's opening painting, which fills the screen.
 
 `tools-audit.py` fails the build on 支援 / 応援 / 育つ / 露出 / クリエイター / 夢 —
 words an artist reviewer said make artists sound like charity cases.
 
 Japanese first, and plain. Short sentences. Ali's colleague reads these pages too.
+
+---
+
+## Business rules — only these are settled
+
+Confirmed by Ali on 2026-11-28. A page may state these and nothing else:
+
+1. Designers and companies buy at 20% below list price.
+2. The artist ships; the buyer pays the shipping.
+3. Baraka does not install.
+4. Damage before delivery is the artist's responsibility.
+5. Artists pay a monthly fee (¥1,000–1,800) while listed.
+6. Baraka takes 15% on a sale.
+7. Artists keep copyright.
+8. A past artist's works stay for sale while the artist keeps them available.
+
+The two-week hold, the 25% tier, reply times, opening hours, invoices, returns and
+"tax included" were written by an assistant and read as house policy for weeks.
+`tools-audit.py` (rule 13b) now fails the build if any of them appears. **Never write
+a business rule as fact unless it is in the list above. Ask Ali.**
 
 ---
 
@@ -157,7 +188,8 @@ Ali can make, and more agents produce more unread opinions instead of moving it.
 
 ## Open, and Ali's to decide
 
-- The site says 2026年10月号. Pick the month's artist, or shift all four forward.
-- 代表者 and 登録番号 are still blank. Donations cannot go live without them
-  (特定商取引法 requires an address and a representative for online payment).
-- 320×568 phones: the Gallery button sits below the fold. Accepted, not fixed.
+- Does the buyer pay the artist directly, or pay Baraka? This decides who issues the
+  invoice and whether Baraka must register. Nothing about invoices is on the site.
+- The returns rule. Japanese law requires one to be stated before the site sells.
+- 代表者 is still blank. Donations cannot go live without it.
+- Whether `redesign-a` replaces `main`. Nothing is pushed until Ali says so.
