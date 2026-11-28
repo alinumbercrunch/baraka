@@ -156,10 +156,11 @@ Confirmed by Ali on 2026-11-28. A page may state these and nothing else:
 2. The artist ships; the buyer pays the shipping.
 3. Baraka does not install.
 4. Damage before delivery is the artist's responsibility.
-5. Artists pay a monthly fee (¥1,000–1,800) while listed.
+5. Artists pay a flat monthly fee of ¥1,800 while listed.
 6. Baraka takes 15% on a sale.
 7. Artists keep copyright.
 8. A past artist's works stay for sale while the artist keeps them available.
+9. After an enquiry, Baraka replies by email and introduces the buyer to the artist.
 
 The two-week hold, the 25% tier, reply times, opening hours, invoices, returns and
 "tax included" were written by an assistant and read as house policy for weeks.
