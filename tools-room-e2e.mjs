@@ -452,33 +452,23 @@ const checks = {
       assert.deepEqual(bad, [], `${page}: ${(bad || []).join(" | ")}`);
     }
   },
-  // Both of these are followed to their destination, not merely counted. Counting
-  // is why works.html#list stayed green for weeks with a dead anchor behind it.
-  "designers can reach the wall control, and land on it": async () => {
-    await cdp("Page.navigate", { url: "about:blank" });
-    await cdp("Page.navigate", { url: home.replace("index", "trade") });
-    assert.ok(await until(`document.readyState==="complete"`));
-    assert.equal(await js(`document.querySelectorAll('#designer a[href="list.html#wall"]').length`), 1,
-      "the designer section must offer the wall control exactly once");
-    await js(`document.querySelector('#designer a[href="list.html#wall"]').click()`);
-    assert.ok(await until(`location.pathname.endsWith("list.html")&&!!document.getElementById("wall")`),
-      "the link must land on list.html");
-    await settled(); await wait(250);
-    const top = Number(await js(`String(Math.round(document.getElementById("wall").getBoundingClientRect().top))`));
-    assert.ok(Number.isFinite(top) && top > -50 && top < 400,
-      "the wall control must be on screen on arrival, not " + top + "px away");
-  },
-  "real-estate buyers reach the specs sheet, and land on it": async () => {
-    await cdp("Page.navigate", { url: "about:blank" });
-    await cdp("Page.navigate", { url: home.replace("index", "trade") });
-    assert.ok(await until(`document.readyState==="complete"`));
-    assert.equal(await js(`document.querySelectorAll('a[href="list.html#sheet"]').length`), 1);
-    await js(`document.querySelector('a[href="list.html#sheet"]').click()`);
-    assert.ok(await until(`location.pathname.endsWith("list.html")&&document.querySelectorAll("#rows tr").length===7`));
-    await settled(); await wait(250);
-    const top = Number(await js(`String(Math.round(document.getElementById("sheet").getBoundingClientRect().top))`));
-    assert.ok(Number.isFinite(top) && top > -50 && top < 400,
-      "the sheet must be on screen on arrival, not " + top + "px away");
+  // list.html is gone: the specs table and the wall tool went with it, and
+  // dimensions now live only on each work's own page. What still has to hold is
+  // that both of trade.html's audiences are given a way out to the art, and that
+  // the link is followed rather than counted — counting is why works.html#list
+  // stayed green for weeks behind a dead anchor.
+  "both trade audiences are given a way through to the works": async () => {
+    for (const section of ["designer", "realestate"]) {
+      await cdp("Page.navigate", { url: "about:blank" });
+      await cdp("Page.navigate", { url: home.replace("index", "trade") });
+      assert.ok(await until(`document.readyState==="complete"`));
+      const sel = `#${section} a[href="works.html"]`;
+      assert.equal(await js(`document.querySelectorAll('${sel}').length`), 1,
+        section + " must offer exactly one way through to the works");
+      await js(`document.querySelector('${sel}').click()`);
+      assert.ok(await until(`location.pathname.endsWith("works.html")&&document.querySelectorAll(".card").length===7`),
+        section + "'s link must land on the catalogue with every work rendered");
+    }
   },
   "past artists stay compact on a phone, and sold out is said once": async () => {
     await cdp("Emulation.setDeviceMetricsOverride", { width: 390, height: 780, deviceScaleFactor: 1, mobile: false });
