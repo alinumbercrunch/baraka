@@ -161,8 +161,12 @@ Confirmed by Ali on 2026-11-28. A page may state these and nothing else:
 7. Artists keep copyright.
 8. A past artist's works stay for sale while the artist keeps them available.
 9. After an enquiry, Baraka replies by email and introduces the buyer to the artist.
+10. The buyer pays the artist directly. Baraka bills the artist its 15%. The artist is
+    the seller.
+11. No returns for a change of mind. The artist refunds a work that arrives damaged or
+    differs from its description.
 
-The two-week hold, the 25% tier, reply times, opening hours, invoices, returns and
+The two-week hold, the 25% tier, reply times, opening hours, invoices and
 "tax included" were written by an assistant and read as house policy for weeks.
 `tools-audit.py` (rule 13b) now fails the build if any of them appears. **Never write
 a business rule as fact unless it is in the list above. Ask Ali.**
@@ -189,8 +193,10 @@ Ali can make, and more agents produce more unread opinions instead of moving it.
 
 ## Open, and Ali's to decide
 
-- Does the buyer pay the artist directly, or pay Baraka? This decides who issues the
-  invoice and whether Baraka must register. Nothing about invoices is on the site.
-- The returns rule. Japanese law requires one to be stated before the site sells.
+- Invoices: the artist is the seller, so a qualified invoice would come from the
+  artist. Whether that weakens the 20% offer to designers is not settled. Nothing about
+  invoices is on the site.
+- Returns: how many days a buyer has to report damage is not set.
+- With 20% off for designers and 15% to Baraka, what the artist receives is not stated.
 - 代表者 is still blank. Donations cannot go live without it.
 - Whether `redesign-a` replaces `main`. Nothing is pushed until Ali says so.

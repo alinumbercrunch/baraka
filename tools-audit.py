@@ -322,7 +322,7 @@ for f, s in SRC.items():
 #        copyright, past works stay while the artist keeps them for sale.
 #        Everything below was written by an assistant and read as house policy for
 #        weeks, or is still an open question. None of it may be stated on any page.
-UNSETTLED = ("お取り置き", "インボイス", "適格請求書", "返品", "営業日", "25%", "翌月末", "税込",
+UNSETTLED = ("お取り置き", "インボイス", "適格請求書", "営業日", "25%", "翌月末", "税込",
              "10:00", "モデルルーム", "レンタル")
 for f, s in SRC.items():
     for w in UNSETTLED:
@@ -334,10 +334,11 @@ SETTLED = {
     "trade.html": ("20%引き", "送料はお買い上げの方のご負担", "取り付けは行っていません",
                    "お届けまでの破損は、作家の責任"),
     "join.html":  ("月額1,800円", "15%", "著作権は作家のもの", "梱包と配送は作家が手配",
-                   "お届けまでの破損は、作家の責任", "販売を続ける作品はそのまま掲載"),
+                   "お届けまでの破損は、作家の責任", "販売を続ける作品はそのまま掲載",
+                   "作家に直接お支払い", "バラカから作家にご請求"),
     "faq.html":   ("20%引き", "送料はお買い上げの方のご負担", "取り付けは行っていません",
                    "お届けまでの破損は、作家の責任", "月額1,800円", "15%", "作家のものです",
-                   "販売を続けている作品"),
+                   "販売を続けている作品", "作家に直接お支払い", "ご都合による返品はお受けしていません"),
 }
 for f, words in SETTLED.items():
     for w in words:
