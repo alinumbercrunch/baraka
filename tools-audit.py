@@ -305,7 +305,7 @@ for other in set(re.findall(r"instagram\.com/([A-Za-z0-9_]{2,})", "".join(SRC.va
         warn("follow", f"a different Instagram handle appears: {other}")
 
 # 13 ── Baraka takes the order and the money; the artist delivers. No page may promise otherwise
-BROKEN_PROMISES = ("保険対応", "7日以内", "こちらで取り付け", "取付まで承ります", "原状回復", "取り外し・再設置",
+BROKEN_PROMISES = ("保険対応", "こちらで取り付け", "取付まで承ります", "原状回復", "取り外し・再設置",
                    "1週間以内", "在庫あり ／ 2週間", "別途お見積り", "養生のうえ", "配送・設置を分けて",
                    "売れてしまうことはありません", "売れてしまうことのないよう", "他所へ販売しません", "ここは必ずお守りします",
                    # Baraka sells the work and never touches it: no page may bundle
@@ -322,7 +322,7 @@ for f, s in SRC.items():
 #        copyright, past works stay while the artist keeps them for sale.
 #        Everything below was written by an assistant and read as house policy for
 #        weeks, or is still an open question. None of it may be stated on any page.
-UNSETTLED = ("お取り置き", "インボイス", "適格請求書", "営業日", "25%", "翌月末", "税込",
+UNSETTLED = ("お取り置き", "インボイス", "営業日", "25%", "翌月末", "税込",
              "10:00", "モデルルーム", "レンタル")
 for f, s in SRC.items():
     for w in UNSETTLED:
@@ -335,10 +335,12 @@ SETTLED = {
                    "お届けまでの破損は、作家の責任"),
     "join.html":  ("月額1,800円", "15%", "著作権は作家のもの", "梱包と配送は作家が手配",
                    "お届けまでの破損は、作家の責任", "販売を続ける作品はそのまま掲載",
-                   "作家に直接お支払い", "バラカから作家にご請求"),
+                   "作家に直接お支払い", "バラカから作家にご請求", "お支払いいただいた金額の",
+                   "¥153,000", "¥122,400"),
     "faq.html":   ("20%引き", "送料はお買い上げの方のご負担", "取り付けは行っていません",
                    "お届けまでの破損は、作家の責任", "月額1,800円", "15%", "作家のものです",
-                   "販売を続けている作品", "作家に直接お支払い", "ご都合による返品はお受けしていません"),
+                   "販売を続けている作品", "作家に直接お支払い", "ご都合による返品はお受けしていません",
+                   "請求書は作家から発行", "お届けから7日以内", "お支払いいただいた金額の15%"),
 }
 for f, words in SETTLED.items():
     for w in words:

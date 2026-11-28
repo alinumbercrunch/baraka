@@ -287,6 +287,9 @@ tbody tr:hover .mute,tbody tr:hover .fig{color:var(--sheet)}
 .facts div{display:flex; gap:16px; border-bottom:1px solid var(--hair); padding:13px 0; font-size:15px}
 .facts .k{flex:0 0 112px; font-size:12.5px; color:var(--mute); padding-top:2px}
 .sect .facts{margin-top:18px}
+/* an example in figures: the label is a phrase, so it gets more room than a one-word key */
+.facts.eg{margin-top:clamp(26px,4vw,40px)}
+.facts.eg .k{flex-basis:13em}
 .points{list-style:none; padding:0; margin:clamp(26px,4vw,40px) 0 0; max-width:38em}
 .points li{border-bottom:1px solid var(--hair); padding:14px 0; font-size:15px; line-height:1.8}
 .fine{font-size:12.5px; color:var(--mute); line-height:1.9; max-width:34em; margin:16px 0 0}

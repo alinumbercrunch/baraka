@@ -165,6 +165,11 @@ Confirmed by Ali on 2026-11-28. A page may state these and nothing else:
     the seller.
 11. No returns for a change of mind. The artist refunds a work that arrives damaged or
     differs from its description.
+12. The 15% is taken from what the buyer actually pays. On ¥180,000 the artist keeps
+    ¥153,000; on a designer sale at ¥144,000 the artist keeps ¥122,400.
+13. Damage must be reported within 7 days of delivery, with photos.
+14. The invoice comes from the artist, and some artists cannot issue a qualified one.
+    The site says exactly that and promises nothing more.
 
 The two-week hold, the 25% tier, reply times, opening hours, invoices and
 "tax included" were written by an assistant and read as house policy for weeks.
@@ -193,10 +198,7 @@ Ali can make, and more agents produce more unread opinions instead of moving it.
 
 ## Open, and Ali's to decide
 
-- Invoices: the artist is the seller, so a qualified invoice would come from the
-  artist. Whether that weakens the 20% offer to designers is not settled. Nothing about
-  invoices is on the site.
-- Returns: how many days a buyer has to report damage is not set.
-- With 20% off for designers and 15% to Baraka, what the artist receives is not stated.
+- Rules 10 to 14 were decided by Ali alone on 2026-11-28. S. should read them before the
+  site goes live, and a tax accountant should be asked about invoices once.
 - 代表者 is still blank. Donations cannot go live without it.
 - Whether `redesign-a` replaces `main`. Nothing is pushed until Ali says so.
