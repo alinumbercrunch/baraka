@@ -37,3 +37,20 @@ function togglePick(picks,k){
   if(n[k.no]) delete n[k.no]; else n[k.no]={room:""};
   return n;
 }
+
+/* one work in a list: the picture, then title and price, then the artist.
+   Built with textContent so nothing in the data can become markup. */
+function tile(k){
+  const a=document.createElement("a"); a.className="tile"; a.href=page(k);
+  const shot=document.createElement("div"); shot.className="shot";
+  const img=document.createElement("img");
+  img.src=k.f; img.width=k.w; img.height=k.h; img.alt=k.t; img.loading="lazy"; img.decoding="async";
+  shot.append(img);
+  const cap=document.createElement("div"); cap.className="cap";
+  const t=document.createElement("span"); t.textContent=k.t;
+  const p=document.createElement("span"); p.textContent=k.sold?"完売":yen(k.price);
+  cap.append(t,p);
+  const who=document.createElement("div"); who.className="who"; who.textContent=k.a;
+  a.append(shot,cap,who);
+  return a;
+}

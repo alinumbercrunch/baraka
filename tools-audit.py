@@ -274,13 +274,17 @@ for f, s in SRC.items():
         fail("footer", f"{f}: footer links to the page you are already on")
 
 # 12 ── the nav is copied into every page: all copies must match the expected one
-NAV = [("room.html", "Gallery"), ("works.html", "すべての作品"), ("artists.html", "作家一覧"),
-       ("trade.html", "法人・設計の方へ"), ("donate.html", "寄付"),
+NAV = [("works.html", "作品"), ("donate.html", "寄付"),
        ("about.html", "バラカについて"), ("enquiry.html", "お問い合わせ")]
+# redesign A moves the header from seven links to four, one page at a time. The old
+# list is accepted until every page has moved; delete NAV_OLD when the last one has.
+NAV_OLD = [("room.html", "Gallery"), ("works.html", "すべての作品"), ("artists.html", "作家一覧"),
+           ("trade.html", "法人・設計の方へ"), ("donate.html", "寄付"),
+           ("about.html", "バラカについて"), ("enquiry.html", "お問い合わせ")]
 for f, s in SRC.items():
     bar = re.search(r'<nav class="bar"[^>]*>(.*?)</nav>', s, flags=re.S)
     got = re.findall(r'<a href="([^"]+)"[^>]*>(?:<b>)?([^<]+)', bar.group(1)) if bar else []
-    if got != NAV:
+    if got not in (NAV, NAV_OLD):
         fail("nav", f"{f}: nav differs from the other pages: {[t for _, t in got]}")
 
 # 12b ── the follow links are copied into every footer: one account, spelled one way,

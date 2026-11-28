@@ -7,253 +7,142 @@
    wait on style.css: a slow stylesheet means Chrome aborts the transition with
    "ViewTransition opt-in disabled" and the painting stops carrying you in. */
 @view-transition{ navigation:auto }</style>
-<title>Baraka ／ バラカ — その部屋のための一枚を、まだ知られていない作家から</title>
-<meta name="description" content="その部屋のための一枚を、まだ知られていない作家から。実際の大きさのまま見て、選んで、買えます。毎月ひとり作家を紹介し、紹介後も作品は販売を続けます。湘南・東京・関東。">
+<title>Baraka ／ バラカ — 名前より、作品を。</title>
+<meta name="description" content="名前より、作品を。まだ広く知られていない作家の作品を、その部屋へ。毎月ひとり作家を紹介し、紹介後も作品は販売を続けます。湘南・東京・関東。">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Shippori+Mincho:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="style.css">
 <style>
-/* ── 1 · header, issue marker ── */
-.issue{display:flex; justify-content:space-between; align-items:baseline; gap:14px;
-  flex-wrap:wrap; padding-block:14px 0}
-/* 朱 marks what is current, and only that: this month, this page, still for sale.
-   It never appears in .proof, where the works are shown at true size — any saturated
-   colour in that band competes with the paintings it exists to show honestly. */
-.issue .no{font-family:var(--min); font-size:11.5px; letter-spacing:.1em; color:var(--shu)}
-.issue .no+.no{color:var(--mute)}
+/* ── 1 · the painting is the first screen ──
+   The notice and the painting share one screen, so the button is never below the
+   fold. This is the one place on the site where a work may lose its edges: the
+   painting fills the screen and is trimmed to fit. Everywhere else it is whole. */
+.first{display:flex; flex-direction:column; height:100svh; min-height:520px}
+.hero{position:relative; flex:1; min-height:0; color:#fff; background:#1b1b1b; overflow:hidden}
+.hero > img{view-transition-name:hero-work; position:absolute; inset:0; width:100%; height:100%;
+  max-width:none; object-fit:cover}
+/* two scrims: one under the header, one under the words. The middle stays clear. */
+.hero::after{content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(rgb(0 0 0 / 55%), rgb(0 0 0 / 0%) 24%, rgb(0 0 0 / 0%) 48%, rgb(0 0 0 / 72%))}
+.hero .bar{position:absolute; inset:0 0 auto; z-index:3; background:none; border-bottom:0;
+  padding:18px var(--edge); gap:26px}
+.hero .bar a:not(.mark), .hero .mark, .hero .mark small, .hero .bar .menu{color:#fff}
+.hero .bar a:not(.mark){font-size:13.5px}
+.hero .bar a:not(.mark):hover{border-bottom-color:#fff}
+.words{position:absolute; z-index:2; left:var(--edge); right:var(--edge); bottom:clamp(28px,7svh,72px)}
+.words .en{color:#fff; font-size:12px}
+/* the work is the large line and the name is the small one: the art, before the name */
+.words h1{font-size:clamp(44px,9vw,112px); line-height:1.12; margin:6px 0 12px; letter-spacing:.04em}
+.words h1 a, .words .cap a{text-decoration:none}
+.words .cap{font-family:var(--min); font-size:16px; margin:0 0 24px}
+.words .door{border-color:#fff; color:#fff}
+.words .door:hover{background:#fff; color:var(--ink)}
 
-/* ── 2c · why Baraka exists. Quiet on purpose: it is read, not clicked ── */
-/* No rule between the bands. A line across the full width is a great deal of ink for
-   a job that space and a title already do, and with the rules gone the padding could
-   more than double. Measured as the gap between two bands over the largest gap inside
-   them — the ratio at which a gap stops reading as spacing and starts reading as a
-   break — every boundary came out wider without the rules than with them, measured
-   at 320-1920px: hero 2.56 -> 3.59, circle 3.14 -> 4.67, proof 1.84 -> 1.94. */
-.hero{padding-block:clamp(22px,4vh,34px); text-align:center}
-.circle,.proof,.sec{padding-block:clamp(44px,7vh,80px)}
-.hero > .en{margin:0 0 clamp(14px,2.5vh,22px); color:var(--shu)}
+/* ── 2 · the message: the line to remember first, the reasons beside it ── */
+.say{display:grid; grid-template-columns:1.1fr 1fr; gap:clamp(30px,6vw,96px); align-items:start;
+  padding:clamp(90px,14vw,180px) var(--edge)}
+.say h2{font-size:clamp(40px,7vw,104px); line-height:1.22; margin-top:8px}
+.say p{font-family:var(--min); font-size:clamp(16px,1.6vw,19px); line-height:2; margin:0 0 1em; max-width:30em}
+.say .ask{font-size:clamp(20px,2.3vw,28px); line-height:1.6; margin-block:1.1em .9em}
+.say .lines{padding-top:clamp(0px,2vw,26px)}
 
-/* every band is named the same way, and the name is what starts it: centred mincho,
-   one size, with space around it instead of a rule. */
-/* a band title is an h2 and nothing else, at the one size the whole site uses.
-   It carried class="en" before, which made it an 11px eyebrow and forced a local
-   size override on top: that is how this page ended up the only one whose section
-   headings were 19px while every other page's were 24px. */
-.circle > .en,.proof > .en,.sec > .en{margin:0 0 5px}
-.circle > h2,.proof > h2,.sec > h2{letter-spacing:.02em; margin:0 0 clamp(18px,3vh,30px)}
+/* ── 3 · works still for sale ── */
+.more{padding-bottom:clamp(60px,9vw,120px)}
+.more .head{padding-inline:var(--edge); margin-bottom:22px}
+.more h2{font-size:clamp(26px,4vw,44px)}
+.more .next{display:flex; flex-direction:column; align-items:center; gap:30px; margin-top:clamp(44px,6vw,72px);
+  padding-inline:var(--edge)}
+.more .next .door{margin:0; padding:15px 34px}
+.more .ways{display:flex; gap:10px 34px; flex-wrap:wrap; justify-content:center; font-size:13px}
 
-/* the one band that holds no artwork takes a paper-grey ground. Only that one: grey
-   behind a painting changes how the painting reads, and true colour is the promise.
-   box-shadow with clip-path reaches the window edge from inside .wrap without
-   widening the page, which 100vw would do wherever there is a classic scrollbar. */
-.circle{text-align:center; background:var(--sheet);
-  box-shadow:0 0 0 100vmax var(--sheet); clip-path:inset(0 -100vmax)}
-.circle .mean{font-family:var(--min); font-size:15px; color:var(--mute); margin:0}
-.circle .loop{font-family:var(--min); font-size:clamp(18px,2.5vw,24px); line-height:2.05; margin:12px 0 0;
-  line-break:strict; word-break:keep-all; font-feature-settings:"palt" 1}
-.circle .loop b{font-weight:600}
-/* the three lines are beats; below this width they'd wrap mid-beat */
-@media (max-width:420px){ .circle .loop{font-size:15.5px; line-height:2.1} }
-
-/* ── 2 · hero: the promise, one painting, one button ── */
-.hero .lead{margin:0; max-width:none}
-.hero .tag{color:var(--mute); margin:10px 0 0}
-.hero img{view-transition-name:hero-work; display:block; width:auto; height:auto; margin:14px auto 0;
-  max-width:100%; max-height:min(36svh,420px); box-shadow:0 2px 10px rgba(0,0,0,.2)}
-/* on a phone the painting and its button come first: nothing decorative above them */
-@media (max-width:760px){ .issue,.protobar .pe{display:none} .hero{padding-block:14px 20px} }
-.hero .doors{justify-content:center; margin-top:clamp(18px,3vh,26px)}
-
-/* ── 2d · the proof: the month's works, standing on one thin line at true relative size ── */
-.by{font-family:var(--min); margin:clamp(18px,3vh,28px) 0 0}
-.by a{text-decoration:none; font-weight:600; font-size:clamp(18px,2.2vw,22px); border-bottom:1px solid var(--rule); margin:0 .3em}
-.by a:hover{border-bottom-color:var(--ink)}
-
-/* One scale for the row, as large as the width allows, up to the site's size.
-   The three works share one floor, so the row must never wrap: that single baseline
-   is what makes their true relative sizes readable. The budget spends the caption
-   floor under the smallest work, both gaps, and 6px of slack for sub-pixel rounding,
-   leaving 3608 (2148 + 1460 mm) to divide. Three things it has to get right:
-     - the real gap, not its 18px minimum, or the row breaks near 890px where 3vw
-       has overtaken it;
-     - a floor the middle work stays above, or that work claims a second column's
-       width and 3608 stops being the right divisor — hence --floor shrinking below;
-     - the actual content width. 100vw counts the classic scrollbar that layout then
-       takes away, so the measure comes from the container, which never does. */
-.proof{text-align:center; container-type:inline-size}
-.grid{--gap:clamp(18px,3vw,40px); --floor:88px;
-  --room:calc(100vw - 32px);
-  --gm:min(.2px,calc((var(--room) - 6px - var(--floor) - 2 * var(--gap)) / 3608)); --cap:82px;
-  position:relative; display:flex; flex-wrap:wrap;
-  justify-content:center; align-items:flex-end; gap:var(--gap); margin-top:clamp(26px,5vh,44px); text-align:left}
-@supports (container-type:inline-size){ .grid{--room:100cqw} }
-@supports not (container-type:inline-size){ .grid{--room:calc(100vw - 32px - 17px)} }
-.grid::after{content:""; position:absolute; inset:auto 0 var(--cap); height:1px; background:var(--rule)}
-.grid a{text-decoration:none; flex:0 0 auto}
-.grid figure{margin:0; width:max(calc(var(--w) * var(--gm)),var(--floor))}
-.grid .fr{position:relative; width:calc(var(--w) * var(--gm)); height:calc(var(--h) * var(--gm));
-  box-shadow:0 2px 6px rgba(0,0,0,.2)}
-.grid img{position:absolute; inset:0; width:100%; height:100%; display:block}
-.grid a:hover .fr{outline:1.5px solid var(--ink); outline-offset:5px}
-.grid figcaption{height:var(--cap); padding-top:9px; font-size:12.5px; line-height:1.7; white-space:nowrap}
-.grid .d{font-family:var(--mono); font-size:10.5px; color:var(--mute); display:block}
-.grid .p{font-family:var(--mono); font-size:12px; display:block}
-@media (max-width:480px){ .grid .d{font-size:9.5px} }
-/* below this the 1460mm work would dip under an 88px floor and take a second
-   column's width, so the caption narrows and wraps instead of the row doing it */
-@media (max-width:420px){ .grid{--floor:62px; --cap:104px}
-  .grid figcaption{white-space:normal} }
-
-/* ── sections ── */
-/* .sec is the only band that was left-aligned. Centred, the page runs on one axis
-   and the band titles all read as the same object. The cards keep their own
-   alignment: centring the text inside them would ragged every line of it. */
-.sec{text-align:center}
-.sec .past{text-align:left}
-.sec .doors{justify-content:center}
-/* the archive band takes the same grey as バラカについて. The rule across the page
-   is: a white band is work you can buy now at true size, a grey band is context or
-   archive. That gives every boundary a change in value and not only a change in
-   spacing, which matters most here, where both bands are a row of three pictures.
-   The cards stay white islands on the grey, so the thumbnails are still shown on
-   white — true colour wherever a work is actually shown. */
-/* stylelint-disable-next-line no-duplicate-selectors -- said twice on purpose: the
-   ground is a separate decision from the alignment, and each keeps its own note */
-.sec{background:var(--sheet); box-shadow:0 0 0 100vmax var(--sheet); clip-path:inset(0 -100vmax)}
-.sec .past a{background:var(--paper)}
-.sec .past img{background:var(--paper)}
-
-/* ── 4 · still available ── */
-.past{display:grid; grid-template-columns:repeat(auto-fit,minmax(235px,1fr)); gap:18px; margin-top:24px}
-.past a{display:flex; gap:14px; align-items:center; border:1px solid var(--rule); padding:12px 14px;
-  text-decoration:none; transition:border-color calc(var(--beat)*.25)}
-.past a:hover{border-color:var(--ink)}
-.past .mo{font-family:var(--mono); font-size:10px; letter-spacing:.14em; color:var(--mute); display:block}
-.past b{display:block; font-family:var(--min); font-weight:600; font-size:18px; margin:2px 0}
-.past span{font-size:12.5px; color:var(--mute)}
-.past .now{font-style:normal; color:var(--shu)}
-.past .done{font-style:normal; color:var(--ink)}
-.past img{flex:none; display:block; width:96px; height:72px; object-fit:contain; background:var(--sheet)}
-
-/* A short phone. The 65px that kept the Gallery button off the first screen here
-   comes out of spacing, not out of the painting: a thumbnail would betray the one
-   thing this page is for. Every element stays, closer together. */
-@media (max-width:480px) and (max-height:700px){
-  .hero{padding-block:8px 12px}
-  .hero > .en{margin-bottom:5px}
-  .hero .lead{line-height:1.3}
-  .hero .tag{margin-top:6px}
-  .hero .by{margin-top:6px}
-  .hero img{margin-top:5px}
-  .hero .doors{margin-top:10px}
+@media (max-width:860px){
+  .say{grid-template-columns:1fr}
 }
-/* Shorter still. The last few pixels come from the same place: spacing, never the
-   type scale and never the painting. Below about 580px tall the arithmetic stops
-   working — a landscape painting and a button do not both fit — and the button
-   sits just under the fold, which is the honest outcome rather than a thumbnail. */
-@media (max-width:480px) and (max-height:660px){
-  .hero > .en{margin-bottom:2px}
-  .hero .tag{margin-top:3px}
-  .hero .by{margin-top:3px}
-  .hero img{margin-top:2px}
-  .hero .doors{margin-top:6px}
+@media (max-width:760px){
+  .protobar .pe{display:none}
+  .hero .bar .links{background:rgb(0 0 0 / 88%)}
+  .hero .bar .links a:not(.mark){border-bottom-color:rgb(255 255 255 / 22%)}
+  /* a row to swipe, with the next work showing at the edge */
+  .more .tiles{grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:84%; gap:10px;
+    overflow-x:auto; scroll-snap-type:x mandatory; padding-inline:var(--edge); scroll-padding-inline:var(--edge)}
+  .more .tile{scroll-snap-align:start}
 }
 </style>
 </head>
 <body>
+<div class="first" id="top">
 <div class="protobar">これは<b>プロトタイプ</b>です。作家名・作品名・価格はすべて架空のサンプルです。画像はパブリックドメインの美術館所蔵作品を仮に使用しています。<span class="pe">This is a prototype. Artists, titles and prices are fictional samples.</span></div>
 
-<div class="wrap" id="top">
-  <!-- 1 · header -->
+<!-- 1 · this month's work -->
+<section class="hero">
+  <img src="img/w5.jpg" width="2148" height="1312" alt="朝の輪郭（森　柊）" fetchpriority="high" decoding="async">
   <nav class="bar" aria-label="サイト内のページ">
     <a class="mark" href="index.html">BARAKA<small>バラカ</small></a>
-    <a href="room.html">Gallery</a>
-    <a href="works.html">すべての作品</a>
-    <a href="artists.html">作家一覧</a>
-    <a href="trade.html">法人・設計の方へ</a>
-    <a href="donate.html">寄付</a>
-    <a href="about.html">バラカについて</a>
-    <a href="enquiry.html"><b>お問い合わせ</b></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="links">メニュー</button>
+    <div class="links" id="links">
+      <a href="works.html">作品</a>
+      <a href="donate.html">寄付</a>
+      <a href="about.html">バラカについて</a>
+      <a href="enquiry.html">お問い合わせ</a>
+    </div>
   </nav>
-  <div class="issue">
-    <span class="no">2026年10月号 ／ October 2026</span>
-    <span class="no">湘南・東京・関東</span>
+  <div class="words">
+    <span class="en">今月の作家 ／ This month</span>
+    <h1><a href="bk014.html">朝の輪郭</a></h1>
+    <p class="cap"><a href="artist-mori.html">森　柊</a>　¥320,000</p>
+    <a class="door" href="room.html">Gallery</a>
   </div>
+</section>
 </div>
 
-<!-- 2 · hero -->
-<section class="hero wrap">
-  <span class="en">今月の作家 ／ This month</span>
-  <h1 class="lead">その部屋のための一枚を、<br>まだ知られていない作家から。</h1>
-  <p class="tag">実際の大きさのまま見て、選んで、買えます。設計する部屋に、モデルルームに、ご自宅に。</p>
-  <p class="by"><a href="artist-mori.html">森　柊</a></p>
-  <img src="img/w5.jpg" width="2148" height="1312" alt="朝の輪郭（森　柊）" fetchpriority="high" decoding="async">
-  <div class="doors"><a class="door" href="room.html">Gallery</a></div>
+<!-- 2 · why Baraka exists -->
+<section class="say">
+  <div>
+    <span class="en">Why Baraka</span>
+    <h2>名前より、<br>作品を。</h2>
+  </div>
+  <div class="lines">
+    <p>私たちは、知っている名前や評判、いつのまにか決まったルールで、アートをさがしがちです。</p>
+    <p class="ask">でも、作品そのものを見てみたら？</p>
+    <p>心が動くのに、部屋に合うのに、有名な名前はいりません。</p>
+    <p>バラカは、もっと知られていい作家と、部屋をつくる人をつなぎます。</p>
+    <div class="doors"><a class="door ghost" href="about.html">バラカについて</a></div>
+  </div>
+</section>
+
+<!-- 3 · still available -->
+<section class="more">
+  <div class="head"><span class="en">Still available</span><h2>いまも買えます</h2></div>
+  <div class="tiles" id="more"></div>
+  <div class="next">
+    <a class="door" href="works.html">すべての作品を見る</a>
+    <div class="ways">
+      <a href="trade.html">法人・設計の方へ →</a>
+      <a href="join.html">作家の方へ →</a>
+    </div>
+  </div>
 </section>
 
 <div class="wrap">
-  <!-- 2c · why Baraka exists -->
-  <section class="circle">
-    <span class="en">Why Baraka</span>
-    <h2>バラカについて</h2>
-    <p class="mean">バラカ ― アラビア語で「祝福」。小さなものが、まわって、増えていく。</p>
-    <p class="loop">絵は部屋にのこり、お金は作家にまわる。<br>
-      その名前が、次の部屋を見つける。<br>
-      <b>まわるほど、増えていきます。</b></p>
-  </section>
-
-  <!-- 2d · the proof: true relative size -->
-  <section class="proof">
-    <span class="en">True size</span>
-    <h2>実際の大きさ</h2>
-    <div class="grid" id="grid"></div>
-    <p class="tax">作品は2週間お取り置きできます。表示価格はすべて税込です。配送は作家が手配します（費用はお買い上げの方のご負担）。取り付けは承っておりません。</p>
-  </section>
-
-  <!-- 4 · still available -->
-  <section class="sec">
-    <span class="en">Still available</span>
-    <h2>いまも買えます</h2>
-    <div class="past" id="past"></div>
-    <div class="doors">
-      <a class="door ghost" href="artists.html">作家一覧を見る</a>
-    </div>
-  </section>
-
-
   <footer>
     <span>BARAKA</span>
-    <a href="works.html">すべての作品</a>
-    <a href="artists.html">作家一覧</a>
-    <a href="trade.html">設計・不動産の方へ</a>
+    <a href="works.html">作品</a>
+    <a href="trade.html">法人・設計の方へ</a>
     <a href="join.html">作家の方へ</a>
-    <a href="enquiry.html">お問い合わせ</a>
-    <a href="about.html">バラカについて</a>
     <a href="donate.html">寄付</a>
+    <a href="about.html">バラカについて</a>
+    <a href="enquiry.html">お問い合わせ</a>
     <span class="social"><span class="en">フォローする</span><a href="https://www.instagram.com/bara_ka1031/" target="_blank" rel="noopener me" aria-label="Instagram（別のタブで開きます）" title="Instagram"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.threads.com/@bara_ka1031" target="_blank" rel="noopener me" aria-label="Threads（別のタブで開きます）" title="Threads"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.59 12c.026 3.086.717 5.496 2.056 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221Z"/></svg></a></span>
   </footer>
 </div>
 
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/room.html*"},"eagerness":"moderate"}]}</script>
 <script src="works.js"></script>
+<script src="nav.js"></script>
 <script>
-const MONTH=WORKS.filter(k=>k.ap===WORKS[0].ap);
-const PAST=[
- {mo:"2026.09", n:"中村あかり", pl:"鎌倉",   p:"artist-nakamura.html", c:2, im:["img/w6.jpg","img/w3.jpg"]},
- {mo:"2026.08", n:"小松　杏",   pl:"茅ヶ崎", p:"artist-komatsu.html",  c:1, im:["img/w2.jpg"]},
- {mo:"2026.07", n:"石井悠真",   pl:"逗子",   p:"artist-ishii.html",    c:0, im:["img/w7.jpg"]}
-];
-
-document.getElementById("grid").innerHTML = MONTH.map(k=>
- '<a href="'+page(k)+'"><figure style="--w:'+k.w+';--h:'+k.h+'">'+
-  '<div class="fr"><img src="'+k.f+'" width="'+k.w+'" height="'+k.h+'" alt="'+k.t+'"></div>'+
-  '<figcaption>'+k.t+'<span class="d">H'+mm(k.h)+' × W'+mm(k.w)+' mm</span>'+
-  '<span class="p">'+yen(k.price)+'</span></figcaption></figure></a>').join("");
-
-document.getElementById("past").innerHTML = PAST.map(a=>
- '<a href="'+a.p+'"><img src="'+a.im[0]+'" alt="" loading="lazy" decoding="async">'+
-  '<div><span class="mo">'+a.mo+'</span><b>'+a.n+'</b>'+
-  '<span>'+a.pl+' ／ '+(a.c?'<i class="now">'+a.c+'点 販売中</i>':'<i class="done">完売</i>')+'</span></div></a>').join("");
+/* three works that are for sale and are not the painting already on the first screen */
+document.getElementById("more").append(
+  ...WORKS.filter(k=>!k.sold && k!==WORKS[0]).slice(0,3).map(tile));
 </script>
 </body>
 </html>

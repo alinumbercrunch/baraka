@@ -12,7 +12,7 @@ const BROWSER = {
 // what works.js publishes
 const SHARED = Object.fromEntries(
   ["WORKS","ARTIST","mm","yen","byNo","page","hang","isObj","loadStore","saveStore",
-   "loadPicks","togglePick","artistKey"].map(n => [n, "readonly"]));
+   "loadPicks","togglePick","artistKey","tile"].map(n => [n, "readonly"]));
 
 export default [
   {
@@ -25,7 +25,7 @@ export default [
     },
   },
   {
-    files: ["room.js"],
+    files: ["room.js", "nav.js"],
     languageOptions: { ecmaVersion: 2023, sourceType: "script",
                        globals: { ...BROWSER, ...SHARED } },
     rules: {

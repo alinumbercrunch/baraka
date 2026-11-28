@@ -5,6 +5,8 @@
   /* --rule is for a line meant to be read, such as under a column of figures.
      --hair is for an edge that only needs to exist, like the foot of the top bar. */
   --hair:#E8E8E8;
+  /* the side margin of a full-width band, where .wrap's 1120px column is not used */
+  --edge:clamp(16px,4vw,48px);
   --mmpx:0.30;
   --jp:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
@@ -251,3 +253,29 @@ tbody tr:hover .mute,tbody tr:hover .fig{color:var(--sheet)}
 .artist .strip figcaption{font-family:var(--mono); font-size:9.5px; color:var(--mute); margin-top:7px; white-space:nowrap}
 .artist .strip .jt{font-family:var(--jp); font-size:12.5px; color:var(--ink); display:block}
 .artist .words{font-family:var(--min); font-size:clamp(15.5px,1.9vw,18px); line-height:2.1; max-width:26em; margin-top:20px}
+
+/* ── redesign A: the parts every page shares ──────────────
+   Four links, and on a phone one button that opens them (nav.js). Seven links wrapped
+   to two rows on a phone, which is a quarter of the first screen spent on a menu. */
+.links{display:flex; gap:26px; align-items:center}
+.bar .menu{display:none; border:1px solid currentcolor; font-size:13px; padding:7px 14px}
+@media (max-width:760px){
+  .bar .menu{display:block}
+  .links{display:none; position:absolute; top:100%; left:0; right:0; flex-direction:column;
+    align-items:flex-start; gap:0; padding:8px var(--edge) 22px; background:var(--paper)}
+  .bar[data-open] .links{display:flex}
+  .bar .links a:not(.mark){font-family:var(--min); font-size:20px; padding:13px 0; width:100%;
+    border-bottom:1px solid var(--hair)}
+}
+
+/* A work in a list: one tile size, and the picture fitted inside it whole. The tile
+   sets the size, so a tall work cannot stretch its tile, and drop-shadow follows the
+   picture itself, not the box it is fitted into. Built by tile() in works.js. */
+.tiles{display:grid; grid-template-columns:repeat(3,1fr); gap:2px}
+.tile{text-decoration:none; display:block}
+.tile .shot{aspect-ratio:4 / 3; background:var(--sheet); position:relative}
+.tile img{position:absolute; inset:5%; width:90%; height:90%; max-width:none; object-fit:contain;
+  filter:drop-shadow(0 6px 11px rgb(0 0 0 / 26%))}
+.tile .cap{display:flex; justify-content:space-between; gap:12px; padding:14px clamp(16px,2vw,24px) 0;
+  font-family:var(--min); font-size:16px}
+.tile .who{padding:2px clamp(16px,2vw,24px) 0; font-size:12.5px; color:var(--mute)}

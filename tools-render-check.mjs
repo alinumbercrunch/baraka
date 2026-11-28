@@ -22,7 +22,7 @@ const mkEl = id => {
     },
     setAttribute() {}, getAttribute() { return null }, removeAttribute() {},
     addEventListener() {}, removeEventListener() {}, getBoundingClientRect() { return { left: 0 } },
-    appendChild() {}, scrollIntoView() {}, focus() {}, select() {},
+    appendChild() {}, append() {}, scrollIntoView() {}, focus() {}, select() {},
     closest() { return null }, querySelector() { return null },
     querySelectorAll() { return [] },
     classList: { add() {}, remove() {}, toggle() {}, contains() { return false } },

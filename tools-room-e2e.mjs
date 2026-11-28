@@ -259,27 +259,29 @@ const checks = {
     assert.ok(await js(`(()=>{const b=document.querySelector(".wall.back"),s=document.getElementById("stage");return s.clientHeight>0&&b.isConnected})()`));
     await cdp("Emulation.clearDeviceMetricsOverride");
   },
-  "the first screen is the promise, one painting and one button": async () => {
-    for (const [width, height] of [[1440, 900], [390, 780]]) {
+  "the first screen is one painting, its title and one button": async () => {
+    for (const [width, height] of [[1440, 900], [390, 780], [360, 640]]) {
       await cdp("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: false });
       await cdp("Page.navigate", { url: home });
       assert.ok(await until(`document.readyState==="complete"&&!!document.querySelector(".hero .door")`));
       assert.deepEqual(await js(`[...document.querySelectorAll(".hero .door")].map(a=>a.getAttribute("href"))`), ["room.html"]);
       assert.equal(await js(`document.querySelectorAll(".hero img").length`), 1);
-      assert.ok(await js(`!!(document.querySelector(".hero .by").compareDocumentPosition(document.querySelector(".hero img"))&Node.DOCUMENT_POSITION_FOLLOWING)`), "the artist is named above the painting");
-      assert.equal(await js(`document.querySelector(".hero .by").textContent.includes("お取り置き")`), false, "a hold is about works, so it sits by the prices");
-      assert.equal(await js(`document.querySelector(".hero").textContent.includes("¥")`), false, "nothing to read but the promise");
-      assert.equal(await js(`document.querySelector(".hero h1").textContent`), "その部屋のための一枚を、まだ知られていない作家から。");
-      assert.ok(await js(`document.querySelector(".hero .tag").textContent.startsWith("実際の大きさのまま見て、選んで、買えます。")`), "actual size, and that the works are for sale");
+      assert.equal(await js(`document.querySelector(".hero h1").textContent`), "朝の輪郭", "the work is the large line");
+      const sizes = await js(`[".hero h1",".hero .cap"].map(s=>parseFloat(getComputedStyle(document.querySelector(s)).fontSize))`);
+      assert.ok(sizes[0] >= sizes[1] * 2, `${width}: the art, before the name — title ${sizes[0]}px, name ${sizes[1]}px`);
       assert.equal(await js(`document.querySelector(".hero").textContent.includes("卸価格")`), false, "wholesale belongs on the trade page");
-      assert.ok((await js(`document.title`)).includes("その部屋のための一枚"), "the tab says what the page says");
-      assert.ok((await js(`document.querySelector('meta[name="description"]').content`)).includes("選んで、買えます"), "so does search");
+      const cover = await js(`(()=>{const r=document.querySelector(".hero img").getBoundingClientRect();
+        const w=Math.min(r.right,innerWidth)-Math.max(r.left,0), h=Math.min(r.bottom,innerHeight)-Math.max(r.top,0);
+        return w*h/(innerWidth*innerHeight)})()`);
+      assert.ok(cover >= .8, `${width}: the painting should fill the screen, and covers ${cover.toFixed(2)} of it`);
       assert.ok(await js(`document.querySelector(".hero .door").getBoundingClientRect().bottom<=innerHeight`), width + ": button in view without scrolling");
     }
     await cdp("Emulation.clearDeviceMetricsOverride");
+    assert.ok((await js(`document.title`)).includes("名前より、作品を"), "the tab says what the page says");
+    assert.ok((await js(`document.querySelector('meta[name="description"]').content`)).includes("名前より、作品を"), "so does search");
     assert.equal(await js(`getComputedStyle(document.querySelector(".hero img")).viewTransitionName`), "hero-work");
     assert.deepEqual(await js(`[...document.images].filter(i=>getComputedStyle(i).viewTransitionName!=="none").length`), 1, "one travelling work, or the transition is skipped");
-    assert.ok(await js(`!!(document.querySelector(".circle").compareDocumentPosition(document.querySelector(".proof"))&Node.DOCUMENT_POSITION_FOLLOWING)`), "the why, then the proof");
+    assert.ok(await js(`!!(document.querySelector(".hero").compareDocumentPosition(document.querySelector(".say"))&Node.DOCUMENT_POSITION_FOLLOWING)`), "the painting, then the why");
   },
   "the home page doesn't repeat the nav": async () => {
     await cdp("Page.navigate", { url: home });
@@ -287,109 +289,44 @@ const checks = {
     assert.equal(await js(`document.querySelectorAll(".who-for").length`), 0);
     assert.equal(await js(`document.querySelectorAll(".circle .share,.circle .cen").length`), 0);
   },
-  "the home page says each thing once, and prices still state tax": async () => {
+  "the home page says each thing once, and promises only what is decided": async () => {
     await cdp("Page.navigate", { url: home });
-    assert.ok(await until(`document.readyState==="complete"&&!!document.querySelector("#grid a")`));
-    assert.equal(await js(`document.querySelectorAll('.hero img[src="img/w5.jpg"],.proof img[src="img/w5.jpg"]').length`), 2, "shown, then compared");
-    assert.equal(await js(`[...document.images].filter(i=>i.getAttribute("src")==="img/w5.jpg").length`), 2, "and nowhere else");
-    for (const gone of [".quote", ".contact", ".note"]) assert.equal(await js(`document.querySelectorAll("${gone}").length`), 0, gone);
-    assert.ok(await js(`document.querySelector(".proof").textContent.includes("税込")`), "tax note beside the prices");
-    assert.ok(await js(`document.querySelector(".proof").textContent.includes("作品は2週間お取り置きできます")`), "the hold is beside the prices");
-    assert.equal(await js(`document.querySelectorAll(".by").length`), 1, "the artist is named once");
+    assert.ok(await until(`document.readyState==="complete"&&document.querySelectorAll("#more .tile").length===3`));
+    assert.equal(await js(`[...document.images].filter(i=>i.getAttribute("src")==="img/w5.jpg").length`), 1, "the month's painting is shown once");
+    assert.equal(await js(`document.querySelectorAll('.hero a[href="artist-mori.html"]').length`), 1, "the artist is named once, and links on");
+    for (const gone of [".quote", ".contact", ".note", "#thismonth"]) assert.equal(await js(`document.querySelectorAll("${gone}").length`), 0, gone);
+    // The two-week hold was written by an assistant and read as a house rule for weeks.
+    // Invoices and returns are still open questions. None of them is promised here.
+    for (const word of ["お取り置き", "インボイス", "返品"])
+      assert.equal(await js(`document.body.textContent.includes("${word}")`), false, word + " is not a settled rule");
   },
-  "the month's works open the page, on one floor, at true relative size": async () => {
-    // 360 is the commonest Android width, and 890 is where the gap's 3vw outgrows its
-    // 18px minimum: both wrapped the row while only 1440 and 390 were being tested
+  "works still for sale are shown whole, in tiles of one size": async () => {
+    // 360 is the commonest Android width; 320 is the narrowest phone still in use
     for (const [width, height] of [[1440, 900], [890, 800], [390, 780], [360, 740], [320, 568]]) {
       await cdp("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: false });
       await cdp("Page.navigate", { url: home });
-      assert.ok(await until(`document.readyState==="complete"&&document.querySelectorAll(".proof #grid .fr").length===3`), "all three in the hero");
-      const f = await js(`[...document.querySelectorAll("#grid .fr")].map(e=>{const r=e.getBoundingClientRect();return {w:r.width,b:r.bottom,r:r.right,l:r.left}})`);
-      assert.ok(Math.max(...f.map(x => x.b)) - Math.min(...f.map(x => x.b)) < 1,
-        `${width}: one floor — widths ${f.map(x => x.w.toFixed(1))} span ` +
-        `${(Math.max(...f.map(x => x.r)) - Math.min(...f.map(x => x.l))).toFixed(1)} of ${width}, ` +
-        `bottoms ${f.map(x => x.b.toFixed(1))}`);
-      assert.ok(Math.abs(f[0].w / f[2].w - 2148 / 364) < .5, width + ": true ratio " + (f[0].w / f[2].w).toFixed(2));
-      assert.ok(Math.min(...f.map(x => x.l)) >= 0 && Math.max(...f.map(x => x.r)) <= width, width + ": all on screen");
-      assert.equal(await js(`document.documentElement.scrollWidth<=innerWidth`), true,
-        width + ": no sideways scroll — " + await js(
-          `(()=>{const d=document.documentElement;
-             const nm=e=>e.tagName+(typeof e.className==="string"&&e.className.trim()?"."+e.className.trim().split(/\\s+/).join("."):"");
-             const past=[...document.querySelectorAll("body *")]
-               .map(e=>({t:nm(e),r:Math.round(e.getBoundingClientRect().right)}))
-               .filter(x=>x.r>innerWidth).sort((a,b)=>b.r-a.r).slice(0,3).map(x=>x.t+" right "+x.r);
-             const inner=[...document.querySelectorAll("body *")]
-               .filter(e=>e.scrollWidth>e.clientWidth+1)
-               .map(e=>({t:nm(e),o:e.scrollWidth-e.clientWidth})).sort((a,b)=>b.o-a.o).slice(0,3)
-               .map(x=>x.t+" spills "+x.o);
-             return \`scrollWidth \${d.scrollWidth} vs innerWidth \${innerWidth} (client \${d.clientWidth}); \`
-               +\`past edge: \${past.join(", ")||"none"}; overflowing content: \${inner.join(", ")||"none"}\`})()`));
-    }
-    await cdp("Emulation.clearDeviceMetricsOverride");
-    assert.equal(await js(`document.querySelectorAll("#thismonth").length`), 0, "no second introduction");
-    assert.equal(await js(`document.querySelectorAll('.hero a[href="artist-mori.html"]').length`), 1, "the artist is named once, and links on");
-  },
-  // No rule separates the bands any more. What keeps them apart is measurable all the
-  // same: a gap only reads as a break when it is clearly wider than the gaps inside the
-  // bands it divides, and the two bands that are hardest to tell apart — both a row of
-  // three pictures — are also told apart by ground colour.
-  "each band is named, and stands further from its neighbour than its own contents do": async () => {
-    for (const [width, height] of [[1440, 900], [390, 780]]) {
-      await cdp("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: false });
-      await cdp("Page.navigate", { url: home });
-      assert.ok(await until(`document.readyState==="complete"&&!!document.querySelector("#grid a")`));
-      const bands = await js(`(()=>{
-        const secs=[...document.querySelectorAll(".hero,.circle,.proof,.sec")];
-        const kids=s=>[...s.children].filter(c=>c.getBoundingClientRect().height>0);
-        const box=e=>{const r=e.getBoundingClientRect();return{t:r.top+scrollY,b:r.bottom+scrollY}};
-        return secs.map((s,i)=>{
-          const k=kids(s); let inner=0;
-          for(let j=1;j<k.length;j++) inner=Math.max(inner,box(k[j]).t-box(k[j-1]).b);
-          const next=secs[i+1];
-          return {cls:s.className.split(" ")[0],
-                  head:!!s.querySelector(":scope>h1,:scope>h2,:scope>.en"),
-                  ground:getComputedStyle(s).backgroundColor,
-                  inner:Math.round(inner),
-                  gap:next?Math.round(box(kids(next)[0]).t-box(k[k.length-1]).b):null}})})()`);
-      assert.equal(bands.length, 4, width + ": four bands");
-      for (const b of bands) {
-        assert.ok(b.head, `${width}: ${b.cls} has no heading naming it`);
-        if (b.gap === null) continue;
-        // below about 1.5 the eye stops reading the gap as a break and starts
-        // reading it as spacing, and the bands run together
-        const ratio = b.inner ? b.gap / b.inner : Infinity;
-        assert.ok(ratio >= 1.5,
-          `${width}: ${b.cls} sits ${b.gap}px from the next band but ${b.inner}px from its own parts (${ratio.toFixed(2)})`);
-      }
-      const ground = Object.fromEntries(bands.map(b => [b.cls, b.ground]));
-      const SHEET = "rgb(246, 246, 246)";
-      assert.equal(ground.circle, SHEET, `${width}: バラカについて has lost its ground`);
-      assert.equal(ground.sec, SHEET, `${width}: いまも買えます has lost its ground`);
-      assert.notEqual(ground.proof, SHEET, `${width}: the true-size band must stay white`);
+      assert.ok(await until(`document.readyState==="complete"&&document.querySelectorAll("#more .tile").length===3`), "three works");
+      const t = await js(`[...document.querySelectorAll("#more .shot")].map(e=>{const r=e.getBoundingClientRect();return {w:r.width,h:r.height}})`);
+      assert.ok(Math.max(...t.map(x => x.h)) - Math.min(...t.map(x => x.h)) < 1 && Math.max(...t.map(x => x.w)) - Math.min(...t.map(x => x.w)) < 1,
+        `${width}: one tile size — ${t.map(x => x.w.toFixed(0) + "x" + x.h.toFixed(0))}`);
+      assert.deepEqual(await js(`[...document.querySelectorAll("#more img")].map(i=>getComputedStyle(i).objectFit)`),
+        ["contain", "contain", "contain"], width + ": a work in a list is never trimmed");
+      assert.equal(await js(`document.getElementById("more").textContent.includes("完売")`), false, "only works that can still be bought");
+      assert.equal(await js(`document.documentElement.scrollWidth<=innerWidth`), true, width + ": the page itself has no sideways scroll");
     }
     await cdp("Emulation.clearDeviceMetricsOverride");
   },
-  // 朱 means "current": this month, this page, still for sale. It is kept out of the
-  // band that shows works at true size, where a saturated colour would pull the eye
-  // off the paintings that band exists to show honestly.
-  "朱 marks what is current, and never shares a band with a work at true size": async () => {
+  // Three bands: the painting, the why, the works. Each is named by a heading.
+  "the home page is three bands, each with a heading": async () => {
     await cdp("Page.navigate", { url: home });
-    assert.ok(await until(`document.readyState==="complete"&&!!document.querySelector("#grid a")`));
-    const hits = await js(`(()=>{
-      const SHU=getComputedStyle(document.documentElement).getPropertyValue("--shu").trim();
-      const probe=document.createElement("span"); probe.style.color=SHU;
-      document.body.appendChild(probe);
-      const want=getComputedStyle(probe).color; probe.remove();
-      const band=e=>{const s=e.closest(".hero,.circle,.proof,.sec"); return s?s.className.split(" ")[0]:"-"};
-      const out=[];
-      for(const e of document.querySelectorAll("*")){
-        const own=[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());
-        if(own&&getComputedStyle(e).color===want) out.push(band(e));
-      }
-      return out})()`);
-    assert.ok(hits.length >= 3, `朱 has gone missing: ${hits.length} uses`);
-    assert.equal(hits.filter(b => b === "proof").length, 0, "朱 is in the true-size band");
-
+    assert.ok(await until(`document.readyState==="complete"&&document.querySelectorAll("#more .tile").length===3`));
+    const bands = await js(`[...document.querySelectorAll(".hero,.say,.more")].map(s=>({cls:s.className,head:!!s.querySelector("h1,h2")}))`);
+    assert.deepEqual(bands.map(b => b.cls), ["hero", "say", "more"]);
+    for (const b of bands) assert.ok(b.head, b.cls + " has no heading naming it");
+  },
+  // 朱 means "current". The home page no longer carries it: its words sit on the
+  // painting, in white. The rule is kept where months are listed side by side.
+  "朱 marks what is current, and past months stay grey": async () => {
     // the rule only means something while past months stay grey: if everything is
     // marked current, nothing is. Each page is checked for both halves at once.
     const shu = async sel => js(`(()=>{
@@ -470,15 +407,24 @@ const checks = {
         section + "'s link must land on the catalogue with every work rendered");
     }
   },
-  "past artists stay compact on a phone, and sold out is said once": async () => {
+  "a phone gets one menu button, and it opens and closes the four links": async () => {
     await cdp("Emulation.setDeviceMetricsOverride", { width: 390, height: 780, deviceScaleFactor: 1, mobile: false });
     await cdp("Page.navigate", { url: home });
-    assert.ok(await until(`document.readyState==="complete"&&document.querySelectorAll("#past a").length===3`));
-    const heights = await js(`[...document.querySelectorAll("#past a")].map(a=>a.getBoundingClientRect().height)`);
+    assert.ok(await until(`document.readyState==="complete"&&!!document.querySelector(".bar .menu")`));
+    const shown = `getComputedStyle(document.getElementById("links")).display!=="none"`;
+    assert.equal(await js(shown), false, "closed to begin with");
+    await js(`document.querySelector(".bar .menu").click()`);
+    assert.equal(await js(shown), true, "the button opens the links");
+    assert.equal(await js(`document.querySelector(".bar .menu").getAttribute("aria-expanded")`), "true");
+    assert.equal(await js(`document.querySelectorAll("#links a").length`), 4);
+    assert.equal(await js(`[...document.querySelectorAll("#links a")].map(a=>a.getBoundingClientRect()).every(r=>r.height>0&&r.left>=0&&r.right<=innerWidth)`), true, "all four on screen");
+    await js(`document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape"}))`);
+    assert.equal(await js(shown), false, "Escape closes them");
+    assert.equal(await js(`document.querySelector(".bar .menu").getAttribute("aria-expanded")`), "false");
+    await cdp("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+    assert.equal(await js(`getComputedStyle(document.querySelector(".bar .menu")).display`), "none", "a wide screen shows the links, not the button");
+    assert.equal(await js(shown), true);
     await cdp("Emulation.clearDeviceMetricsOverride");
-    assert.ok(Math.max(...heights) <= 130, "card heights " + heights.map(Math.round));
-    assert.equal(await js(`(document.getElementById("past").textContent.match(/完売/g)||[]).length`), 1);
-    assert.equal(await js(`document.querySelectorAll("#past img").length`), 3, "each artist still shows their work");
   },
   "browsers without page transitions still walk in": async () => {
     const { identifier } = await cdp("Page.addScriptToEvaluateOnNewDocument", { source: `delete Window.prototype.onpagereveal; delete window.onpagereveal;
