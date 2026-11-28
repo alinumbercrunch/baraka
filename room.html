@@ -56,6 +56,7 @@ body{display:flex; flex-direction:column}
 /* plaster, oak and a skylight: each surface a step apart, walls darkening toward you */
 /* the surfaces are soft, so each is drawn at quarter size and scaled up: a sixteenth of the graphics
    memory. Full size they ran past Chrome's budget and it dropped whole walls mid-walk. Works stay sharp */
+/* stylelint-disable-next-line no-duplicate-selectors -- the paint belongs with the note above, not with the geometry */
 .wall{isolation:isolate; --tint:linear-gradient(var(--sun),var(--sun)); --plaster:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .03' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .33 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
 .wall::after{content:""; position:absolute; z-index:-1; left:0; top:0; width:25%; height:25%;
   transform:scale(4); transform-origin:0 0; will-change:transform; background-color:#e6dfd2; background-size:55px 55px,auto,auto}
@@ -166,7 +167,7 @@ body{display:flex; flex-direction:column}
 <body>
 <div class="protobar">これは<b>プロトタイプ</b>です。作家名・作品名・価格はすべて架空のサンプルです。画像はパブリックドメインの美術館所蔵作品を仮に使用しています。<span class="pe">This is a prototype. Artists, titles and prices are fictional samples.</span></div>
 <div class="wrap" style="width:100%">
-  <nav class="bar">
+  <nav class="bar" aria-label="サイト内のページ">
     <a class="mark" href="index.html">BARAKA<small>バラカ</small></a>
     <a href="room.html" aria-current="page">Gallery</a>
     <a href="works.html">すべての作品</a>
@@ -189,8 +190,8 @@ body{display:flex; flex-direction:column}
 
 <dialog id="panel" aria-labelledby="pt"><div class="in">
   <button type="button" class="x" id="px">閉じる ×</button>
-  <img id="pi" alt="">
-  <h2 id="pt"></h2>
+  <img id="pi" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+  <h2 id="pt">作品</h2>
   <a id="pa" href="index.html"></a>
   <p id="pp"></p>
   <dl class="facts" id="pf"></dl>

@@ -34,7 +34,6 @@ body{overflow-x:clip; background:var(--paper); color:var(--ink); font-family:var
    nothing anyway. */
 @media (max-width:480px){ body{word-break:normal} }
 /* prose at any width: the notice is a paragraph, not a headline */
-.protobar{word-break:normal}
 
 .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));
   padding-right:max(16px,env(safe-area-inset-right,0px)); max-width:1120px; margin:0 auto}
@@ -164,9 +163,9 @@ footer .social{margin-left:auto; display:inline-flex; align-items:center; gap:10
 footer .social .en{display:inline; font-size:11px}
 footer .social a{display:inline-flex; color:var(--mute); transition:color calc(var(--beat)*.25)}
 footer .social a:hover,footer .social a:focus-visible{color:var(--ink)}
-input[type=number]{font-family:var(--mono); font-size:15px; width:88px; padding:6px 8px;
+input[type="number"]{font-family:var(--mono); font-size:15px; width:88px; padding:6px 8px;
   background:var(--sheet); color:var(--ink); border:1px solid var(--rule)}
-input[type=text]{font-family:var(--jp); font-size:13px; width:110px; padding:4px 7px;
+input[type="text"]{font-family:var(--jp); font-size:13px; width:110px; padding:4px 7px;
   background:var(--sheet); color:var(--ink); border:1px solid var(--rule)}
 table{width:100%; border-collapse:collapse; font-size:12.5px}
 th{text-align:left; font-weight:400; border-bottom:1px solid var(--ink);
@@ -177,12 +176,11 @@ tbody tr:hover .mute,tbody tr:hover .fig{color:var(--sheet)}
 .scroller{overflow-x:auto}
 
 /* prototype warning band */
-.protobar{position:relative; z-index:30; background:var(--sheet); color:var(--mute);
+.protobar{position:relative; z-index:30; word-break:normal; background:var(--sheet); color:var(--mute);
   font-size:11px; line-height:1.7; padding:4px max(16px,env(safe-area-inset-left,0px)) 4px max(16px,env(safe-area-inset-right,0px));
   text-align:center}
 .protobar b{font-weight:500}
 .protobar .pe{margin-left:.8em}
-body{padding-top:0}
 
 /* ── full-bleed breakout ── */
 

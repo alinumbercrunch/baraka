@@ -32,7 +32,8 @@
   padding-block:44px; border-bottom:1px solid var(--hair);
   content-visibility:auto; contain-intrinsic-size:auto 560px}
 .col:has(.item:hover) .item:not(:hover) .art{opacity:.45}
-.facts{flex:1 1 200px; min-width:0; padding-bottom:4px}
+.facts{flex:1 1 200px; min-width:0; padding-bottom:4px;
+  display:flex; flex-direction:column; align-items:flex-start}
 .facts .t{font-size:17px; font-weight:500}
 .facts .a{font-size:12.5px; color:var(--mute)}
 .facts .d{font-family:var(--mono); font-size:11.5px; color:var(--mute); margin-top:6px}
@@ -68,7 +69,6 @@
 .more{display:inline-block; margin-top:10px; font-size:12.5px; text-decoration:none;
   border-bottom:1px solid var(--rule); padding-bottom:1px; width:fit-content}
 .more:hover{border-bottom-color:var(--ink)}
-.facts{display:flex; flex-direction:column; align-items:flex-start}
 .totop{display:inline-block; margin-top:26px; font-size:12.5px; color:var(--mute);
   text-decoration:none; border-bottom:1px solid var(--rule)}
 .totop:hover{color:var(--ink); border-bottom-color:var(--ink)}
@@ -93,7 +93,7 @@
 <div class="protobar">これは<b>プロトタイプ</b>です。作家名・作品名・価格はすべて架空のサンプルです。画像はパブリックドメインの美術館所蔵作品を仮に使用しています。<span class="pe">This is a prototype. Artists, titles and prices are fictional samples.</span></div>
 
 <div class="wrap" id="top">
-  <nav class="bar">
+  <nav class="bar" aria-label="サイト内のページ">
     <a class="mark" href="index.html">BARAKA<small>バラカ</small></a>
     <a href="room.html">Gallery</a>
     <a href="works.html" aria-current="page">すべての作品</a>

@@ -1,0 +1,32 @@
+{
+  "extends": "stylelint-config-standard",
+  "comment": "Kept: anything that means the CSS is wrong or duplicated. Turned off: formatting opinions that would fight the hand-tuned layout rules.",
+  "rules": {
+    "no-descending-specificity": null,
+    "custom-property-empty-line-before": null,
+    "declaration-empty-line-before": null,
+    "rule-empty-line-before": null,
+    "at-rule-empty-line-before": null,
+    "comment-empty-line-before": null,
+    "comment-whitespace-inside": null,
+    "selector-class-pattern": null,
+    "alpha-value-notation": null,
+    "color-function-notation": null,
+    "color-function-alias-notation": null,
+    "number-max-precision": null,
+    "value-keyword-case": null,
+    "media-feature-range-notation": null,
+    "length-zero-no-unit": null,
+    "shorthand-property-no-redundant-values": null,
+    "property-no-vendor-prefix": null,
+    "declaration-block-no-redundant-longhand-properties": null
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/*.html"
+      ],
+      "customSyntax": "postcss-html"
+    }
+  ]
+}

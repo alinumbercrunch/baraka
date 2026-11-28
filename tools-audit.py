@@ -278,7 +278,7 @@ NAV = [("room.html", "Gallery"), ("works.html", "すべての作品"), ("artists
        ("trade.html", "法人・設計の方へ"), ("donate.html", "寄付"),
        ("about.html", "バラカについて"), ("enquiry.html", "お問い合わせ")]
 for f, s in SRC.items():
-    bar = re.search(r'<nav class="bar">(.*?)</nav>', s, flags=re.S)
+    bar = re.search(r'<nav class="bar"[^>]*>(.*?)</nav>', s, flags=re.S)
     got = re.findall(r'<a href="([^"]+)"[^>]*>(?:<b>)?([^<]+)', bar.group(1)) if bar else []
     if got != NAV:
         fail("nav", f"{f}: nav differs from the other pages: {[t for _, t in got]}")

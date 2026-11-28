@@ -1,5 +1,2 @@
-.DS_Store
-Thumbs.db
-*.tmp
-data.json
-pages.json
+node_modules/
+_*.html

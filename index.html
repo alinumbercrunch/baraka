@@ -29,7 +29,7 @@
    them — the ratio at which a gap stops reading as spacing and starts reading as a
    break — every boundary came out wider without the rules than with them, measured
    at 320-1920px: hero 2.56 -> 3.59, circle 3.14 -> 4.67, proof 1.84 -> 1.94. */
-.hero{padding-block:clamp(22px,4vh,34px)}
+.hero{padding-block:clamp(22px,4vh,34px); text-align:center}
 .circle,.proof,.sec{padding-block:clamp(44px,7vh,80px)}
 .hero > .en{margin:0 0 clamp(14px,2.5vh,22px); color:var(--shu)}
 
@@ -46,8 +46,8 @@
    behind a painting changes how the painting reads, and true colour is the promise.
    box-shadow with clip-path reaches the window edge from inside .wrap without
    widening the page, which 100vw would do wherever there is a classic scrollbar. */
-.circle{background:var(--sheet); box-shadow:0 0 0 100vmax var(--sheet); clip-path:inset(0 -100vmax)}
-.circle{text-align:center}
+.circle{text-align:center; background:var(--sheet);
+  box-shadow:0 0 0 100vmax var(--sheet); clip-path:inset(0 -100vmax)}
 .circle .mean{font-family:var(--min); font-size:15px; color:var(--mute); margin:0}
 .circle .loop{font-family:var(--min); font-size:clamp(18px,2.5vw,24px); line-height:2.05; margin:12px 0 0;
   line-break:strict; word-break:keep-all; font-feature-settings:"palt" 1}
@@ -56,7 +56,6 @@
 @media (max-width:420px){ .circle .loop{font-size:15.5px; line-height:2.1} }
 
 /* ── 2 · hero: the promise, one painting, one button ── */
-.hero{text-align:center}
 .hero .lead{margin:0; max-width:none}
 .hero .tag{color:var(--mute); margin:10px 0 0}
 .hero img{view-transition-name:hero-work; display:block; width:auto; height:auto; margin:14px auto 0;
@@ -66,7 +65,6 @@
 .hero .doors{justify-content:center; margin-top:clamp(18px,3vh,26px)}
 
 /* ── 2d · the proof: the month's works, standing on one thin line at true relative size ── */
-.proof{text-align:center}
 .by{font-family:var(--min); margin:clamp(18px,3vh,28px) 0 0}
 .by a{text-decoration:none; font-weight:600; font-size:clamp(18px,2.2vw,22px); border-bottom:1px solid var(--rule); margin:0 .3em}
 .by a:hover{border-bottom-color:var(--ink)}
@@ -82,7 +80,7 @@
        width and 3608 stops being the right divisor — hence --floor shrinking below;
      - the actual content width. 100vw counts the classic scrollbar that layout then
        takes away, so the measure comes from the container, which never does. */
-.proof{container-type:inline-size}
+.proof{text-align:center; container-type:inline-size}
 .grid{--gap:clamp(18px,3vw,40px); --floor:88px;
   --room:calc(100vw - 32px);
   --gm:min(.2px,calc((var(--room) - 6px - var(--floor) - 2 * var(--gap)) / 3608)); --cap:82px;
@@ -119,6 +117,8 @@
    spacing, which matters most here, where both bands are a row of three pictures.
    The cards stay white islands on the grey, so the thumbnails are still shown on
    white — true colour wherever a work is actually shown. */
+/* stylelint-disable-next-line no-duplicate-selectors -- said twice on purpose: the
+   ground is a separate decision from the alignment, and each keeps its own note */
 .sec{background:var(--sheet); box-shadow:0 0 0 100vmax var(--sheet); clip-path:inset(0 -100vmax)}
 .sec .past a{background:var(--paper)}
 .sec .past img{background:var(--paper)}
@@ -165,7 +165,7 @@
 
 <div class="wrap" id="top">
   <!-- 1 · header -->
-  <nav class="bar">
+  <nav class="bar" aria-label="サイト内のページ">
     <a class="mark" href="index.html">BARAKA<small>バラカ</small></a>
     <a href="room.html">Gallery</a>
     <a href="works.html">すべての作品</a>
