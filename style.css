@@ -276,7 +276,7 @@ tbody tr:hover .mute,tbody tr:hover .fig{color:var(--sheet)}
 @media (min-width:900px){
   .split{display:grid; grid-template-columns:1fr 1fr; gap:clamp(30px,6vw,96px); align-items:start}
   .split .top{position:sticky; top:64px}
-  .split .top h1{font-size:clamp(34px,4.6vw,60px)}
+  .split .top h1{font-size:clamp(34px,4.2vw,54px)}
   .split .rest{padding-top:calc(clamp(40px,7vw,88px) + 30px)}
   .split .rest > :first-child{margin-top:0; padding-top:0}
 }
